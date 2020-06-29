@@ -1,0 +1,7 @@
+server:
+  port : ${PORT:9010}
+  servlet:
+    context-path: "/payment"
+stripe:
+  api:
+    key: "sk_test_51GvfyGA0OHere0Jfy9zvaQC4glmlNVsaaAEOxAf8WblqbNxzXiAsFbK1Y3aZyETFlG2VA4tD6YBwyDonB3sIQrvC006ychNFmO"
