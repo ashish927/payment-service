@@ -25,6 +25,13 @@ dependencies {
         implementation( "org.springframework.boot:spring-boot-starter-actuator")
 }
 
+// https://docs.spring.io/spring-boot/docs/current/gradle-plugin/reference/html/#packaging-layered-jars
+tasks.getByName<org.springframework.boot.gradle.tasks.bundling.BootJar>("bootJar") {
+    layered {
+        isIncludeLayerTools = true
+    }
+}
+
 tasks.withType<KotlinCompile> {
 	kotlinOptions {
 		freeCompilerArgs = listOf("-Xjsr305=strict")
