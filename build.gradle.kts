@@ -24,6 +24,11 @@ dependencies {
     implementation(group = "com.stripe", name = "stripe-java", version = "19.26.0")
     implementation("org.springframework.boot:spring-boot-starter-actuator")
 	implementation("com.google.firebase:firebase-admin:6.14.0")
+
+    testImplementation("org.codehaus.groovy:groovy-all:2.5.8")
+    testImplementation("org.spockframework:spock-core:1.0-groovy-2.4")
+    testImplementation("org.objenesis:objenesis:2.2")
+    testImplementation("cglib:cglib-nodep:3.2.0")
 }
 
 tasks.getByName<org.springframework.boot.gradle.tasks.bundling.BootJar>("bootJar") {
