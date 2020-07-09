@@ -1,8 +1,10 @@
 package com.simpayx.platform.paymentservice.service
 
+import OrderDetails
 import com.simpayx.platform.paymentservice.model.PaymentRequest
 import com.simpayx.platform.paymentservice.model.PaymentResponse
 import com.simpayx.platform.paymentservice.model.PaymentStatus
+import com.simpayx.platform.paymentservice.repository.FiresotreRepository
 import com.stripe.Stripe
 import com.stripe.exception.CardException
 import com.stripe.model.PaymentIntent
@@ -13,7 +15,8 @@ import org.springframework.stereotype.Component
 @Component
 class StripePaymentService(
         @Value("\${stripe.api.key}")
-        val apiKey: String
+        val apiKey: String,
+        val firesotreRepository: FiresotreRepository
 ) : Payment {
 
     init {
@@ -34,15 +37,17 @@ class StripePaymentService(
     }
 
     private fun createPaymentIntent(paymentRequest: PaymentRequest): PaymentIntent {
+        val orderDetails: OrderDetails = firesotreRepository.findOrderByIdAndBusinessId(paymentRequest.invoice.businessId,
+                paymentRequest.invoice.orderId)
         val params = PaymentIntentCreateParams.builder()
-                .setCurrency(paymentRequest.currency)
-                .setAmount(1099)
+                .setCurrency(orderDetails.billingInfo?.currency)
+                .setAmount(orderDetails.billingInfo?.totalWithTax?.toLong())
                 .setPaymentMethod(paymentRequest.paymentMethodId)
                 .setConfirm(true)
                 .setConfirmationMethod(PaymentIntentCreateParams.ConfirmationMethod.MANUAL)
                 .setErrorOnRequiresAction(false)
-                .putMetadata("orderId", paymentRequest.invoice?.orderId)
-                .putMetadata("businessId", paymentRequest.invoice?.businessId)
+                .putMetadata("orderId", paymentRequest.invoice.orderId)
+                .putMetadata("businessId", paymentRequest.invoice.businessId)
                 .build()
         return PaymentIntent.create(params)
     }
@@ -52,7 +57,7 @@ class StripePaymentService(
         return intent.confirm()
     }
 
-    private fun generateResponse(intent: PaymentIntent): PaymentResponse{
+    private fun generateResponse(intent: PaymentIntent): PaymentResponse {
         val paymentResponse = PaymentResponse(intent)
         when (intent.status) {
             "requires_action", "requires_source_action" -> {

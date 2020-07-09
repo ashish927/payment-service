@@ -22,6 +22,9 @@ dependencies {
 	implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8")
 	testImplementation("org.springframework.boot:spring-boot-starter-test")
 	implementation(group= "com.stripe", name= "stripe-java", version= "19.26.0")
+
+	compile ("com.google.firebase:firebase-admin:6.14.0")
+
 }
 
 tasks.withType<KotlinCompile> {

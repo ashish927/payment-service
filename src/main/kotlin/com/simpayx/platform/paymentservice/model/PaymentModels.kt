@@ -6,10 +6,12 @@ data class PaymentRequest(
         val paymentMethodId: String?,
         val paymentIntentId: String?,
         val customerId: String?,
-        val currency: String,
-        val invoice: Invoice?
+        val invoice: Invoice
 )
-
+data class Invoice(
+        val businessId: String,
+        val orderId: String
+)
 class PaymentResponse {
     val txnId: String
     val paymentIntentId: String
