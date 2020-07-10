@@ -5,6 +5,7 @@ plugins {
     id("io.spring.dependency-management") version "1.0.9.RELEASE"
     kotlin("jvm") version "1.3.72"
     kotlin("plugin.spring") version "1.3.72"
+    groovy apply true
 }
 
 group = "com.simpayx.platform"
@@ -24,6 +25,7 @@ dependencies {
     implementation(group = "com.stripe", name = "stripe-java", version = "19.26.0")
     implementation("org.springframework.boot:spring-boot-starter-actuator")
 	implementation("com.google.firebase:firebase-admin:6.14.0")
+    implementation (group = "com.fasterxml.jackson.module", name= "jackson-module-kotlin", version= "2.11.1")
 
     testImplementation("org.codehaus.groovy:groovy-all:2.5.8")
     testImplementation("org.spockframework:spock-core:1.0-groovy-2.4")
@@ -41,5 +43,11 @@ tasks.withType<KotlinCompile> {
     kotlinOptions {
         freeCompilerArgs = listOf("-Xjsr305=strict")
         jvmTarget = "11"
+    }
+}
+tasks.test {
+    testLogging {
+        showStandardStreams = true
+        events("passed", "skipped", "failed", "standardOut", "standardError")
     }
 }

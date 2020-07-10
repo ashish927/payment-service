@@ -4,19 +4,19 @@ import OrderDetails
 import com.simpayx.platform.paymentservice.model.PaymentRequest
 import com.simpayx.platform.paymentservice.model.PaymentResponse
 import com.simpayx.platform.paymentservice.model.PaymentStatus
-import com.simpayx.platform.paymentservice.repository.FiresotreRepository
+import com.simpayx.platform.paymentservice.repository.FirestoreRepository
 import com.stripe.Stripe
 import com.stripe.exception.CardException
 import com.stripe.model.PaymentIntent
 import com.stripe.param.PaymentIntentCreateParams
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.stereotype.Component
+import java.util.*
 
 @Component
 class StripePaymentService(
-        @Value("\${stripe.api.key}")
-        val apiKey: String,
-        val firesotreRepository: FiresotreRepository
+        @Value("\${stripe.api.key}") private val apiKey: String,
+        private val firestoreRepository: FirestoreRepository
 ) : Payment {
 
     init {
@@ -24,30 +24,28 @@ class StripePaymentService(
     }
 
     override fun charge(paymentRequest: PaymentRequest): PaymentResponse {
-        try {
-            return if (paymentRequest.paymentIntentId == null)
-                generateResponse(createPaymentIntent(paymentRequest))
-            else
-                generateResponse(updatePaymentIntent(paymentRequest))
+        return try {
+            Optional.ofNullable(paymentRequest.paymentIntentId)
+                    .map { generateResponse(updatePaymentIntent(paymentRequest)) }
+                    .orElseGet { generateResponse(createPaymentIntent(paymentRequest)) }
         } catch (err: CardException) {
             val paymentIntentId = err.stripeError.paymentIntent.id
             val paymentIntent = PaymentIntent.retrieve(paymentIntentId)
-            return generateResponse(paymentIntent)
+            generateResponse(paymentIntent)
         }
     }
 
     private fun createPaymentIntent(paymentRequest: PaymentRequest): PaymentIntent {
-        val orderDetails: OrderDetails = firesotreRepository.findOrderByIdAndBusinessId(paymentRequest.invoice.businessId,
-                paymentRequest.invoice.orderId)
+        val orderDetails: OrderDetails = firestoreRepository.findOrderById(paymentRequest.orderId)
         val params = PaymentIntentCreateParams.builder()
-                .setCurrency(orderDetails.billingInfo?.currency)
-                .setAmount(orderDetails.billingInfo?.totalWithTax?.toLong())
+                .setCurrency(orderDetails.billingInfo.currency)
+                .setAmount(orderDetails.billingInfo.totalWithTax.toLong())
                 .setPaymentMethod(paymentRequest.paymentMethodId)
                 .setConfirm(true)
                 .setConfirmationMethod(PaymentIntentCreateParams.ConfirmationMethod.MANUAL)
                 .setErrorOnRequiresAction(false)
-                .putMetadata("orderId", paymentRequest.invoice.orderId)
-                .putMetadata("businessId", paymentRequest.invoice.businessId)
+                .putMetadata("orderId", orderDetails.id)
+                .putMetadata("businessId", orderDetails.businessId)
                 .build()
         return PaymentIntent.create(params)
     }

@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.*
 class PaymentResource(private val paymentService: PaymentService) {
 
     @PostMapping
-    fun pay(@RequestBody paymentRequest: PaymentRequest): PaymentResponse {
+    fun charge(@RequestBody paymentRequest: PaymentRequest): PaymentResponse {
         return paymentService.charge(paymentRequest)
     }
 }
@@ -24,5 +24,4 @@ class PaymentService(private val stripePaymentService: StripePaymentService) {
     fun charge(paymentRequest: PaymentRequest): PaymentResponse{
         return stripePaymentService.charge(paymentRequest)
     }
-
 }

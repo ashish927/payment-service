@@ -1,1 +1,1 @@
-rootProject.name = "payment-service"
+rootProject.name = "payment-com.simpayx.platform.paymentservice.service"

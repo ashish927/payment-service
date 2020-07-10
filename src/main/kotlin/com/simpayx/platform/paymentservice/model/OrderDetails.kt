@@ -1,29 +1,27 @@
-import com.google.gson.annotations.SerializedName
-
-class OrderDetails{
-	@SerializedName("id") val id : String? = null
-	@SerializedName("businessId") val businessId : String? = null
-	@SerializedName("resourceId") val resourceId : String? = null
-	@SerializedName("info") val info : Info? = null
-	@SerializedName("items") val items : List<Items>? = null
-	@SerializedName("billingInfo") val billingInfo : BillingInfo? = null
-}
-
-data class Info (
-
-		@SerializedName("server") val server : String,
-		@SerializedName("startedAt") val startedAt : String,
-		@SerializedName("completedAt") val completedAt : String,
-		@SerializedName("status") val status : String
+data class OrderDetails(
+        var id: String,
+        var businessId: String,
+        var resourceId: String,
+        var info: Info,
+        var items: List<Items>,
+        var billingInfo: BillingInfo
 )
 
-data class Items (
-		@SerializedName("catalogueId") val catalogueId : String,
-		@SerializedName("name") val name : String,
-		@SerializedName("cataloguePrice") val cataloguePrice : Int,
-		@SerializedName("addedAt") val addedAt : String,
-		@SerializedName("quantity") val quantity : Int,
-		@SerializedName("offerPrice") val offerPrice : Int,
-		@SerializedName("state") val state : String,
-		@SerializedName("additionalRequest") val additionalRequest : String
+data class Info(
+        var server: String,
+        var startedAt: String,
+        var completedAt: String,
+        var status: String
 )
+
+data class Items(
+        var catalogueId: String,
+        var name: String,
+        var cataloguePrice: Int,
+        var addedAt: String,
+        var quantity: Int,
+        var offerPrice: Int,
+        var state: String,
+        var additionalRequest: String
+)
+
