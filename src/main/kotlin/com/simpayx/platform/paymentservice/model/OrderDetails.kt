@@ -1,27 +1,27 @@
 data class OrderDetails(
-        var id: String,
-        var businessId: String,
-        var resourceId: String,
-        var info: Info,
-        var items: List<Items>,
-        var billingInfo: BillingInfo
+        val id: String,
+        val businessId: String,
+        val resourceId: String,
+        val info: Info,
+        val items: List<Items>,
+        val billingInfo: BillingInfo
 )
 
 data class Info(
-        var server: String,
-        var startedAt: String,
-        var completedAt: String,
-        var status: String
+        val server: String,
+        val startedAt: String,
+        val completedAt: String,
+        val status: String
 )
 
 data class Items(
-        var catalogueId: String,
-        var name: String,
-        var cataloguePrice: Int,
-        var addedAt: String,
-        var quantity: Int,
-        var offerPrice: Int,
-        var state: String,
-        var additionalRequest: String
+        val catalogueId: String,
+        val name: String,
+        val cataloguePrice: Int,
+        val addedAt: String,
+        val quantity: Int,
+        val offerPrice: Int,
+        val state: String,
+        val additionalRequest: String
 )
 

@@ -8,6 +8,7 @@ data class PaymentRequest(
         val customerId: String?,
         val orderId: String
 )
+
 class PaymentResponse {
     val txnId: String
     val paymentIntentId: String
@@ -18,10 +19,10 @@ class PaymentResponse {
     var actionRequired: Boolean = false
     var message: String = "No message"
 
-    constructor(paymentIntent: PaymentIntent){
+    constructor(paymentIntent: PaymentIntent) {
         txnId = if (paymentIntent.charges.data.size > 0)
             paymentIntent.charges.data[0].balanceTransaction else "no txn"
-         charges = if (paymentIntent.charges.data.size > 0)
+        charges = if (paymentIntent.charges.data.size > 0)
             paymentIntent.charges.data[0].amount.toString() else "no amount"
         paymentIntentId = paymentIntent.id
         paymentMethod = paymentIntent.paymentMethod

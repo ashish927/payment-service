@@ -12,8 +12,9 @@ class FirestoreRepository(private val db: Firestore,
                           private val objectMapper: ObjectMapper) {
 
     final fun findOrderById(id: String): OrderDetails {
-        val orderData = db.collection("orders-data-test").document(id)
-        return Optional.ofNullable(orderData.get())
+        val orderCollection = db.collection("orders-data-test")
+        return Optional.ofNullable(orderCollection.document(id))
+                .map { it.get() }
                 .map { it.get() }
                 .map { objectMapper.convertValue(it.data, OrderDetails::class.java) }
                 .get()
