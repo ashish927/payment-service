@@ -11,7 +11,7 @@ import com.stripe.model.PaymentIntent
 import com.stripe.param.PaymentIntentCreateParams
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.stereotype.Component
-import java.util.*
+
 
 @Component
 class StripePaymentService(
@@ -25,9 +25,9 @@ class StripePaymentService(
 
     override fun charge(paymentRequest: PaymentRequest): PaymentResponse {
         return try {
-            Optional.ofNullable(paymentRequest.paymentIntentId)
-                    .map { generateResponse(updatePaymentIntent(paymentRequest)) }
-                    .orElseGet { generateResponse(createPaymentIntent(paymentRequest)) }
+            paymentRequest.paymentIntentId?.let {
+                generateResponse(updatePaymentIntent(paymentRequest))
+            } ?: generateResponse(createPaymentIntent(paymentRequest))
         } catch (err: CardException) {
             val paymentIntentId = err.stripeError.paymentIntent.id
             val paymentIntent = PaymentIntent.retrieve(paymentIntentId)
