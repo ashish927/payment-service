@@ -28,6 +28,18 @@ class PaymentResourceTest extends Specification {
         result == paymentResponse
     }
 
+    def "charge: Should return success payment response when authentication required"() {
+        given:
+        def paymentRequest = new PaymentRequest("payment-method-id-123", null, null, "ord-123")
+        def paymentResponse = getPaymentResponse()
+        paymentResponse.status = PaymentStatus.INCOMPLETE
+        when:
+        def result = paymentResource.charge(paymentRequest)
+        then:
+        1 * mockPaymentService.charge(paymentRequest) >> paymentResponse
+        result == paymentResponse
+    }
+
     private static PaymentResponse getPaymentResponse() {
         def paymentResponse = new PaymentResponse(getPaymentIntent())
         paymentResponse.actionRequired = false
