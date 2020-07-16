@@ -2,8 +2,9 @@ package com.simpayx.platform.paymentservice.resource
 
 import com.simpayx.platform.paymentservice.model.PaymentRequest
 import com.simpayx.platform.paymentservice.model.PaymentStatus
-import static com.simpayx.platform.paymentservice.stub.PaymentResponseStub.getPaymentResponse
 import spock.lang.Specification
+
+import static com.simpayx.platform.paymentservice.stub.PaymentResponseStub.getPaymentResponse
 
 class PaymentResourceTest extends Specification {
     PaymentService mockPaymentService
@@ -16,7 +17,11 @@ class PaymentResourceTest extends Specification {
 
     def "charge: Should return success payment response when authentication not required"() {
         given:
-        def paymentRequest = new PaymentRequest("payment-method-id-123", null, null, "ord-123")
+        def paymentRequest = new PaymentRequest(
+                "payment-method-id-123",
+                null,
+                null,
+                "ord-123")
         def paymentResponse = getPaymentResponse()
         when:
         def result = paymentResource.charge(paymentRequest)
@@ -27,7 +32,11 @@ class PaymentResourceTest extends Specification {
 
     def "charge: Should return success payment response when authentication required"() {
         given:
-        def paymentRequest = new PaymentRequest("payment-method-id-123", null, null, "ord-123")
+        def paymentRequest = new PaymentRequest(
+                "payment-method-id-123",
+                null,
+                null,
+                "ord-123")
         def paymentResponse = getPaymentResponse()
         paymentResponse.status = PaymentStatus.INCOMPLETE
         when:
