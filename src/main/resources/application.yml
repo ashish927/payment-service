@@ -2,12 +2,6 @@ server:
   port: ${PORT:9010}
   servlet:
     context-path: "/payment"
-
-api:
-  key: ${api.key}
-stripe:
-  api:
-    key: "sk_test_zIX7njnzx19pOjGBJghkHId6"
 simpayx:
   transaction:
    charge: 75

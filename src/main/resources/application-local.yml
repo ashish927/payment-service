@@ -1,0 +1,6 @@
+stripe:
+  api:
+    key: "sk_test_zIX7njnzx19pOjGBJghkHId6"
+firestore:
+  project:
+    id: "test-sympayx"

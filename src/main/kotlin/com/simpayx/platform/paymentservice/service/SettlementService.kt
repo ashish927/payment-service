@@ -11,11 +11,14 @@ class SettlementService {
             merchantId: String,
             accountType: SettlementAccount.AccountType
     ): SettlementAccount {
-        val settlementAccount = SettlementAccount(businessId, SettlementAccount.AccountType.STRIPE)
+        val settlementAccount = SettlementAccount(
+                businessId,
+                SettlementAccount.AccountType.STRIPE
+        )
+        //TODO: For now service returning test data for Settlement account we will update soon
         settlementAccount.accountId = "acct_1CL24tBI8kGtFpRj"
         settlementAccount.platformFees = 9.9
         return mutableListOf(settlementAccount)
-                .filter { it.accountType == accountType }
-                .first()
+                .first { it.accountType == accountType }
     }
 }

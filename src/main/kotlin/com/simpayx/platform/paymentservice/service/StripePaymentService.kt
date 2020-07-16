@@ -4,10 +4,10 @@ import OrderDetails
 import com.simpayx.platform.paymentservice.model.PaymentRequest
 import com.simpayx.platform.paymentservice.model.PaymentResponse
 import com.simpayx.platform.paymentservice.model.PaymentStatus
+import com.simpayx.platform.paymentservice.model.SettlementAccount
 import com.simpayx.platform.paymentservice.model.SettlementAccount.AccountType.STRIPE
 import com.simpayx.platform.paymentservice.repository.FirestoreRepository
 import com.stripe.Stripe
-import com.stripe.exception.CardException
 import com.stripe.model.PaymentIntent
 import com.stripe.param.PaymentIntentCreateParams
 import org.springframework.beans.factory.annotation.Value
@@ -27,29 +27,32 @@ class StripePaymentService(
         Stripe.apiKey = apiKey
     }
 
-
     override fun charge(paymentRequest: PaymentRequest): PaymentResponse {
-        return try {
-            paymentRequest.paymentIntentId?.let {
-                generateResponse(updatePaymentIntent(paymentRequest))
-            } ?: generateResponse(createPaymentIntent(paymentRequest))
-        } catch (err: CardException) {
-            val paymentIntentId = err.stripeError.paymentIntent.id
-            val paymentIntent = PaymentIntent.retrieve(paymentIntentId)
-            generateResponse(paymentIntent)
-        }
+        return paymentRequest.paymentIntentId?.let {
+            generateResponse(updatePaymentIntent(paymentRequest))
+        } ?: generateResponse(createPaymentIntent(paymentRequest))
     }
 
     private fun createPaymentIntent(paymentRequest: PaymentRequest): PaymentIntent {
         val orderDetails: OrderDetails = firestoreRepository.findOrderById(paymentRequest.orderId)
-        val settlementAccount = settlementService
-                .findByBusinessIdAndMerchantId(
-                        orderDetails.businessId,
-                        orderDetails.merchantId,
-                        STRIPE
-                )
+        val settlementAccount = settlementService.findByBusinessIdAndMerchantId(
+                orderDetails.businessId,
+                orderDetails.merchantId,
+                STRIPE
+        )
         val totalAmount = orderDetails.billingInfo.totalWithTax.toLong()
         val transferAmount = calculateTransferAmount(totalAmount, settlementAccount.platformFees)
+        val params = getPaymentIntent(orderDetails, totalAmount, paymentRequest, transferAmount, settlementAccount)
+        return PaymentIntent.create(params)
+    }
+
+    private fun getPaymentIntent(
+            orderDetails: OrderDetails,
+            totalAmount: Long,
+            paymentRequest: PaymentRequest,
+            transferAmount: Long,
+            settlementAccount: SettlementAccount
+    ): PaymentIntentCreateParams? {
         val params = PaymentIntentCreateParams.builder()
                 .setCurrency(orderDetails.billingInfo.currency)
                 .setAmount(totalAmount)
@@ -59,12 +62,12 @@ class StripePaymentService(
                 .setErrorOnRequiresAction(false)
                 .setTransferData(PaymentIntentCreateParams.TransferData.builder()
                         .setAmount(transferAmount)
-                        .setDestination("acct_1CL24tBI8kGtFpRj")
+                        .setDestination(settlementAccount.accountId)
                         .build())
                 .putMetadata("orderId", orderDetails.id)
                 .putMetadata("businessId", orderDetails.businessId)
                 .build()
-        return PaymentIntent.create(params)
+        return params
     }
 
     private fun updatePaymentIntent(paymentRequest: PaymentRequest): PaymentIntent {
@@ -93,9 +96,8 @@ class StripePaymentService(
         return paymentResponse
     }
 
-
     private fun calculateTransferAmount(totalAmount: Long, platformFees: Double): Long {
-        val simpayxFee = (totalAmount-transactionCharge) * platformFees / 100
-        return (totalAmount - simpayxFee).roundToLong()
+        val simpayxFee = (totalAmount - transactionCharge) * platformFees / 100
+        return (totalAmount - simpayxFee - transactionCharge).roundToLong()
     }
 }

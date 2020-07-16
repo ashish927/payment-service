@@ -1,0 +1,6 @@
+stripe:
+  api:
+    key: ${stripe.api.key}
+firestore:
+  project:
+    id: ${firestore.project.id}
