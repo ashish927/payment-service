@@ -27,6 +27,7 @@ class StripePaymentService(
         Stripe.apiKey = apiKey
     }
 
+
     override fun charge(paymentRequest: PaymentRequest): PaymentResponse {
         return try {
             paymentRequest.paymentIntentId?.let {
@@ -48,10 +49,10 @@ class StripePaymentService(
                         STRIPE
                 )
         val totalAmount = orderDetails.billingInfo.totalWithTax.toLong()
-        val transferAmount = calculateTransferAmount(totalAmount, settlementAccount.platformFees )
+        val transferAmount = calculateTransferAmount(totalAmount, settlementAccount.platformFees)
         val params = PaymentIntentCreateParams.builder()
                 .setCurrency(orderDetails.billingInfo.currency)
-                .setAmount(totalAmount.toLong())
+                .setAmount(totalAmount)
                 .setPaymentMethod(paymentRequest.paymentMethodId)
                 .setConfirm(true)
                 .setConfirmationMethod(PaymentIntentCreateParams.ConfirmationMethod.MANUAL)
@@ -71,10 +72,6 @@ class StripePaymentService(
         return intent.confirm()
     }
 
-    private fun calculateTransferAmount(totalAmount: Long, platformFees: Double) : Long{
-        (100 - 9.9) / 100
-        return totalAmount
-    }
     private fun generateResponse(intent: PaymentIntent): PaymentResponse {
         val paymentResponse = PaymentResponse(intent)
         when (intent.status) {
@@ -94,5 +91,11 @@ class StripePaymentService(
             else -> paymentResponse.message = "Unrecognized status"
         }
         return paymentResponse
+    }
+
+
+    private fun calculateTransferAmount(totalAmount: Long, platformFees: Double): Long {
+        val simpayxFee = (totalAmount-transactionCharge) * platformFees / 100
+        return (totalAmount - simpayxFee).roundToLong()
     }
 }
