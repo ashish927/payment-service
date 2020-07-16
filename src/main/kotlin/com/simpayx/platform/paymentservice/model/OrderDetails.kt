@@ -1,6 +1,7 @@
 data class OrderDetails(
         val id: String,
         val businessId: String,
+        val merchantId: String,
         val resourceId: String,
         val info: Info,
         val items: List<Items>,

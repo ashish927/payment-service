@@ -4,6 +4,7 @@ import OrderDetails
 import com.simpayx.platform.paymentservice.model.PaymentRequest
 import com.simpayx.platform.paymentservice.model.PaymentResponse
 import com.simpayx.platform.paymentservice.model.PaymentStatus
+import com.simpayx.platform.paymentservice.model.SettlementAccount.AccountType.STRIPE
 import com.simpayx.platform.paymentservice.repository.FirestoreRepository
 import com.stripe.Stripe
 import com.stripe.exception.CardException
@@ -11,12 +12,15 @@ import com.stripe.model.PaymentIntent
 import com.stripe.param.PaymentIntentCreateParams
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.stereotype.Component
+import kotlin.math.roundToLong
 
 
 @Component
 class StripePaymentService(
         @Value("\${stripe.api.key}") private val apiKey: String,
-        private val firestoreRepository: FirestoreRepository
+        @Value("\${simpayx.transaction.charge}") private val transactionCharge: Int,
+        private val firestoreRepository: FirestoreRepository,
+        private val settlementService: SettlementService
 ) : Payment {
 
     init {
@@ -37,13 +41,25 @@ class StripePaymentService(
 
     private fun createPaymentIntent(paymentRequest: PaymentRequest): PaymentIntent {
         val orderDetails: OrderDetails = firestoreRepository.findOrderById(paymentRequest.orderId)
+        val settlementAccount = settlementService
+                .findByBusinessIdAndMerchantId(
+                        orderDetails.businessId,
+                        orderDetails.merchantId,
+                        STRIPE
+                )
+        val totalAmount = orderDetails.billingInfo.totalWithTax.toLong()
+        val transferAmount = calculateTransferAmount(totalAmount, settlementAccount.platformFees )
         val params = PaymentIntentCreateParams.builder()
                 .setCurrency(orderDetails.billingInfo.currency)
-                .setAmount(orderDetails.billingInfo.totalWithTax.toLong())
+                .setAmount(totalAmount.toLong())
                 .setPaymentMethod(paymentRequest.paymentMethodId)
                 .setConfirm(true)
                 .setConfirmationMethod(PaymentIntentCreateParams.ConfirmationMethod.MANUAL)
                 .setErrorOnRequiresAction(false)
+                .setTransferData(PaymentIntentCreateParams.TransferData.builder()
+                        .setAmount(transferAmount)
+                        .setDestination("acct_1CL24tBI8kGtFpRj")
+                        .build())
                 .putMetadata("orderId", orderDetails.id)
                 .putMetadata("businessId", orderDetails.businessId)
                 .build()
@@ -55,6 +71,10 @@ class StripePaymentService(
         return intent.confirm()
     }
 
+    private fun calculateTransferAmount(totalAmount: Long, platformFees: Double) : Long{
+        (100 - 9.9) / 100
+        return totalAmount
+    }
     private fun generateResponse(intent: PaymentIntent): PaymentResponse {
         val paymentResponse = PaymentResponse(intent)
         when (intent.status) {
