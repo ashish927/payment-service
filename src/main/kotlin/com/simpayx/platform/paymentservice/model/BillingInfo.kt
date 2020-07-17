@@ -1,7 +1,9 @@
+package com.simpayx.platform.paymentservice.model
+
 data class BillingInfo(
-        val taxes: List<Taxes>,
-        val charges: List<Charges>,
-        val discounts: List<Discounts>,
+        val taxes: List<Taxes>?,
+        val charges: List<Charges>?,
+        val discounts: List<Discounts>?,
         val taxableAmount: Int,
         val toatalWithCharges: Int,
         val totalWithTax: Int,

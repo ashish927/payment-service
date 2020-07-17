@@ -5,3 +5,11 @@ server:
 simpayx:
   transaction:
    charge: 75
+stripe:
+  api:
+    key: ${STRIPE.API.KEY:sk_test_zIX7njnzx19pOjGBJghkHId6}
+firestore:
+  project:
+    id: ${FIRESTORE.PROJECT.ID:test-sympayx}
+  order:
+    collection: ${FIRESTORE.ORDER.COLLECTION:orders-data-test}

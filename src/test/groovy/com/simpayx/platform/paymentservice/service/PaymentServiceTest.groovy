@@ -1,11 +1,12 @@
 package com.simpayx.platform.paymentservice.service
 
 import com.simpayx.platform.paymentservice.model.PaymentRequest
-import static com.simpayx.platform.paymentservice.stub.PaymentResponseStub.getPaymentResponse
 import com.simpayx.platform.paymentservice.resource.PaymentService
 import spock.lang.Specification
 
-class PaymentServiceTest extends Specification{
+import static com.simpayx.platform.paymentservice.stub.PaymentStub.getPaymentResponse
+
+class PaymentServiceTest extends Specification {
     StripePaymentService mockStripePaymentService
     PaymentService paymentService
 
