@@ -1,18 +1,22 @@
 package com.simpayx.platform.paymentservice.repository
 
-import OrderDetails
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.google.cloud.firestore.Firestore
+import com.simpayx.platform.paymentservice.model.OrderDetails
+import org.springframework.beans.factory.annotation.Value
 import org.springframework.stereotype.Repository
 import java.util.*
 
 
 @Repository
-class FirestoreRepository(private val db: Firestore,
-                          private val objectMapper: ObjectMapper) {
+class FirestoreRepository(
+        private val db: Firestore,
+        private val objectMapper: ObjectMapper,
+        @Value("\${firestore.order.collection}") private val collection: String
+) {
 
-    final fun findOrderById(id: String): OrderDetails {
-        val orderCollection = db.collection("orders-data-test")
+    fun findOrderById(id: String): OrderDetails {
+        val orderCollection = db.collection(collection)
         return Optional.ofNullable(orderCollection.document(id))
                 .map { it.get() }
                 .map { it.get() }

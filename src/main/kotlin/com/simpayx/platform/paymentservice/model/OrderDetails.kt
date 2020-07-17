@@ -1,9 +1,12 @@
+package com.simpayx.platform.paymentservice.model
+
 data class OrderDetails(
         val id: String,
         val businessId: String,
-        val resourceId: String,
-        val info: Info,
-        val items: List<Items>,
+        val merchantId: String,
+        val resourceId: String?,
+        val info: Info?,
+        val items: List<Items>?,
         val billingInfo: BillingInfo
 )
 

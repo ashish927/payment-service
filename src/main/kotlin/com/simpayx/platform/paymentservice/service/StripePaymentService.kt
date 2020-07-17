@@ -1,57 +1,41 @@
 package com.simpayx.platform.paymentservice.service
 
-import OrderDetails
+import com.simpayx.platform.paymentservice.model.OrderDetails
 import com.simpayx.platform.paymentservice.model.PaymentRequest
 import com.simpayx.platform.paymentservice.model.PaymentResponse
 import com.simpayx.platform.paymentservice.model.PaymentStatus
+import com.simpayx.platform.paymentservice.model.SettlementAccount.AccountType.STRIPE
 import com.simpayx.platform.paymentservice.repository.FirestoreRepository
-import com.stripe.Stripe
-import com.stripe.exception.CardException
+import com.simpayx.platform.paymentservice.util.StripeUtil
 import com.stripe.model.PaymentIntent
-import com.stripe.param.PaymentIntentCreateParams
-import org.springframework.beans.factory.annotation.Value
 import org.springframework.stereotype.Component
 
 
 @Component
 class StripePaymentService(
-        @Value("\${stripe.api.key}") private val apiKey: String,
-        private val firestoreRepository: FirestoreRepository
+        private val firestoreRepository: FirestoreRepository,
+        private val settlementService: SettlementService,
+        private val stripeUtil: StripeUtil
 ) : Payment {
 
-    init {
-        Stripe.apiKey = apiKey
-    }
 
     override fun charge(paymentRequest: PaymentRequest): PaymentResponse {
-        return try {
-            paymentRequest.paymentIntentId?.let {
-                generateResponse(updatePaymentIntent(paymentRequest))
-            } ?: generateResponse(createPaymentIntent(paymentRequest))
-        } catch (err: CardException) {
-            val paymentIntentId = err.stripeError.paymentIntent.id
-            val paymentIntent = PaymentIntent.retrieve(paymentIntentId)
-            generateResponse(paymentIntent)
-        }
+        return paymentRequest.paymentIntentId?.let {
+            generateResponse(confirmPayment(paymentRequest))
+        } ?: generateResponse(initiatePayment(paymentRequest))
     }
 
-    private fun createPaymentIntent(paymentRequest: PaymentRequest): PaymentIntent {
-        val orderDetails: OrderDetails = firestoreRepository.findOrderById(paymentRequest.orderId)
-        val params = PaymentIntentCreateParams.builder()
-                .setCurrency(orderDetails.billingInfo.currency)
-                .setAmount(orderDetails.billingInfo.totalWithTax.toLong())
-                .setPaymentMethod(paymentRequest.paymentMethodId)
-                .setConfirm(true)
-                .setConfirmationMethod(PaymentIntentCreateParams.ConfirmationMethod.MANUAL)
-                .setErrorOnRequiresAction(false)
-                .putMetadata("orderId", orderDetails.id)
-                .putMetadata("businessId", orderDetails.businessId)
-                .build()
-        return PaymentIntent.create(params)
+    private fun initiatePayment(paymentRequest: PaymentRequest): PaymentIntent {
+        val orderDetails: OrderDetails = firestoreRepository
+                .findOrderById(paymentRequest.orderId)
+        val settlementAccount = settlementService
+                .findByBusinessIdAndMerchantId(orderDetails.businessId, orderDetails.merchantId, STRIPE)
+        return stripeUtil
+                .createPaymentIntent(orderDetails, paymentRequest, settlementAccount)
     }
 
-    private fun updatePaymentIntent(paymentRequest: PaymentRequest): PaymentIntent {
-        val intent: PaymentIntent = PaymentIntent.retrieve(paymentRequest.paymentIntentId)
+    private fun confirmPayment(paymentRequest: PaymentRequest): PaymentIntent {
+        val intent: PaymentIntent = stripeUtil.retrievePaymentIntent(paymentRequest)
         return intent.confirm()
     }
 
@@ -75,4 +59,6 @@ class StripePaymentService(
         }
         return paymentResponse
     }
+
+
 }
