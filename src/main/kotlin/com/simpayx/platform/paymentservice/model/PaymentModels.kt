@@ -20,10 +20,11 @@ class PaymentResponse {
     var message: String = "No message"
 
     constructor(paymentIntent: PaymentIntent) {
-        txnId = if (paymentIntent.charges.data.size > 0)
-            paymentIntent.charges.data[0].balanceTransaction else "no txn"
-        charges = if (paymentIntent.charges.data.size > 0)
-            paymentIntent.charges.data[0].amount.toString() else "no amount"
+        val chargesData = paymentIntent.charges.data
+        txnId = if (chargesData.size > 0)
+                chargesData[0].balanceTransaction else "no txn"
+        charges = if (chargesData.size > 0)
+            chargesData[0].amount.toString() else "no amount"
         paymentIntentId = paymentIntent.id
         paymentMethod = paymentIntent.paymentMethod
         clientSecret = paymentIntent.clientSecret

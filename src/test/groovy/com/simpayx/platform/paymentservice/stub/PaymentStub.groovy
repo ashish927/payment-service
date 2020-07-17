@@ -26,6 +26,7 @@ class PaymentStub {
         paymentIntent.id = "PI-123-345"
         paymentIntent.clientSecret = "CI-1234-8765"
         paymentIntent.paymentMethod = "CARD"
+        paymentIntent.status = "succeeded"
         return paymentIntent
     }
 

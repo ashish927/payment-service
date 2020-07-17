@@ -15,7 +15,7 @@ class FirestoreRepository(
         @Value("\${firestore.order.collection}") private val collection: String
 ) {
 
-    final fun findOrderById(id: String): OrderDetails {
+    fun findOrderById(id: String): OrderDetails {
         val orderCollection = db.collection(collection)
         return Optional.ofNullable(orderCollection.document(id))
                 .map { it.get() }
