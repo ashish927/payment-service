@@ -38,7 +38,8 @@ class PaymentStub {
                 null,
                 null,
                 null,
-                getBillingInfo()
+                getBillingInfo(),
+                null
         )
         return orderDetails
     }
@@ -51,10 +52,17 @@ class PaymentStub {
                 1200,
                 1300,
                 1700,
+                null,
+                null,
+                null,
                 "usd",
                 "card",
-                "Inprogress"
+                "Inprogress",
+                "txn-123",
+                1200
         )
+
+
     }
 
     static SettlementAccount getSettlementAmount() {
