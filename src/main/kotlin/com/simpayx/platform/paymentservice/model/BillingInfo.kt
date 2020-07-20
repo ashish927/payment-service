@@ -4,12 +4,17 @@ data class BillingInfo(
         val taxes: List<Taxes>?,
         val charges: List<Charges>?,
         val discounts: List<Discounts>?,
-        val taxableAmount: Int,
-        val toatalWithCharges: Int,
-        val totalWithTax: Int,
+        val taxableAmount: Int?,
+        val totalWithCharges: Int?,
+        val totalWithTax: Int?,
+        val tipAmount: Int?,
+        val totalTax: Int?,
+        val totalDiscount: Int?,
         val currency: String,
         val paymentMethod: String,
-        val paymentStatus: String
+        val paymentStatus: String?,
+        val transactionId: String?,
+        val finalTotal: Int
 )
 
 data class Discounts(

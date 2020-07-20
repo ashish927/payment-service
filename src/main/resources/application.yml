@@ -10,6 +10,6 @@ stripe:
     key: ${STRIPE.API.KEY:sk_test_zIX7njnzx19pOjGBJghkHId6}
 firestore:
   project:
-    id: ${FIRESTORE.PROJECT.ID:test-sympayx}
+    id: ${FIRESTORE.PROJECT.ID:fireninja-1a1a3}
   order:
-    collection: ${FIRESTORE.ORDER.COLLECTION:orders-data-test}
+    collection: ${FIRESTORE.ORDER.COLLECTION:OrderItems}
