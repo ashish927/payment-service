@@ -13,3 +13,7 @@ firestore:
     id: ${FIRESTORE.PROJECT.ID:fireninja-1a1a3}
   order:
     collection: ${FIRESTORE.ORDER.COLLECTION:OrderItems}
+merchant:
+  settlement:
+    service:
+      url: ${MERCHANT.SETTLEMENT.SERVICE.URL:http://localhost:9001/merchant-service/merchants/{merchantId}/businesses/{businessId}/settlementaccounts}

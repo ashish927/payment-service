@@ -51,5 +51,5 @@ data class Feedback(
 
 data class TimeStamp(
         val seconds: Long?,
-        val nanosecond: Long?
+        val nanoseconds: Long?
 )

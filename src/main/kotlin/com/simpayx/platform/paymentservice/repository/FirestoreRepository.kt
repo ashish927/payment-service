@@ -21,6 +21,6 @@ class FirestoreRepository(
                 .map { it.get() }
                 .map { it.get() }
                 .map { objectMapper.convertValue(it.data, OrderDetails::class.java) }
-                .get()
+                .orElseThrow { NoSuchElementException("No order found for orderId : "+id)  }
     }
 }
