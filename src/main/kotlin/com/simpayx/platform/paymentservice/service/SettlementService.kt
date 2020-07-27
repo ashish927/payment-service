@@ -27,7 +27,6 @@ class SettlementService(
         val settlementAccount = restTemplate
                 .getForEntity(settlementServiceUrl, SettlementAccountList::class.java, uriVariable)
 
-
         return Optional.ofNullable(settlementAccount.body)
                 .map {
                     it.stream()
