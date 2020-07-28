@@ -22,10 +22,16 @@ dependencies {
     implementation("org.jetbrains.kotlin:kotlin-reflect")
     implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8")
     testImplementation("org.springframework.boot:spring-boot-starter-test")
+
     implementation(group = "com.stripe", name = "stripe-java", version = "19.26.0")
     implementation("org.springframework.boot:spring-boot-starter-actuator")
 	implementation("com.google.firebase:firebase-admin:6.14.0")
     implementation (group = "com.fasterxml.jackson.module", name= "jackson-module-kotlin", version= "2.11.1")
+
+    implementation( group = "org.slf4j", name = "slf4j-api", version = "1.7.30")
+    testImplementation( group = "ch.qos.logback", name = "logback-classic", version = "1.2.3")
+    implementation(group = "ch.qos.logback", name = "logback-core", version = "1.2.3")
+
 
     testImplementation("org.codehaus.groovy:groovy-all:2.5.8")
     testImplementation("org.spockframework:spock-core:1.0-groovy-2.4")
