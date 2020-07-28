@@ -13,6 +13,7 @@ class SettlementService(
         private val restTemplate: RestTemplate,
         @Value("\${merchant.settlement.service.url}") private val settlementServiceUrl: String
 ) {
+    class SettlementAccountList : MutableList<SettlementAccount> by ArrayList()
 
     fun findByBusinessIdAndMerchantId(
             businessId: String,
@@ -22,7 +23,6 @@ class SettlementService(
         val uriVariable = LinkedHashMap<String, String>()
         uriVariable.put("merchantId", merchantId)
         uriVariable.put("businessId", businessId)
-        class SettlementAccountList : MutableList<SettlementAccount> by ArrayList()
 
         val settlementAccount = restTemplate
                 .getForEntity(settlementServiceUrl, SettlementAccountList::class.java, uriVariable)
