@@ -36,6 +36,7 @@ class ExceptionHandler {
         return ResponseEntity(exception.message, HttpStatus.UNAUTHORIZED)
     }
 
+
     @ExceptionHandler(StripeException::class)
     fun handleStripeException(exception: StripeException): ResponseEntity<Any> {
         logger.error(exception.message, exception)
