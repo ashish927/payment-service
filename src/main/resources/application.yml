@@ -16,4 +16,4 @@ firestore:
 merchant:
   settlement:
     service:
-      url: ${MERCHANT.SETTLEMENT.SERVICE.URL:http://localhost:9001/merchant-service/merchants/{merchantId}/businesses/{businessId}/settlementaccounts}
+      url: ${MERCHANT.SETTLEMENT.SERVICE.URL:http://localhost:9001/merchant-service/merchants/{merchantId}/businesses/{businessId}/settlementaccounts
