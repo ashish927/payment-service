@@ -13,9 +13,9 @@ data class OrderDetails(
 
 data class Info(
         val server: String,
-        val startedAt: TimeStamp?,
-        val completedAt: TimeStamp?,
-        val lastUpdatedAt: TimeStamp?,
+        val startedAt: String?,
+        val completedAt: String?,
+        val lastUpdatedAt: String?,
         val status: String,
         val feedbackGiven: Boolean?,
         val needAssistance: Boolean?,
@@ -27,13 +27,16 @@ data class Items(
         val catalogueId: String,
         val name: String,
         val cataloguePrice: Int,
-        val addedAt: TimeStamp?,
+        val addedAt: String?,
         val quantity: Int,
         val offerPrice: Int,
         val state: String,
         val additionalRequest: String?,
         val description: String,
-        val orderedBy: OrderedBy
+        val orderedBy: OrderedBy,
+        val rejectReason: String,
+        val customizations: List<Customizations>
+
 )
 
 data class OrderedBy(
@@ -44,13 +47,15 @@ data class OrderedBy(
 
 data class Feedback(
         val rating: String,
-        val comment: String
+        val comment: String,
+        val entityId : String,
+        val entityType: String
 )
 
-data class TimeStamp(
-        val seconds: Long?,
-        val nanoseconds: Long?
-)
+//data class TimeStamp(
+//        val seconds: Long?,
+//        val nanoseconds: Long?
+//)
 
 data class BillingInfo(
         val taxes: List<Taxes>?,
@@ -84,3 +89,18 @@ data class Charges(
         val value: Int
 )
 
+data class Options(
+    val name : String,
+    val price : String
+)
+
+data class Customizations (
+    val name: String,
+    val options: List<Options>,
+    val choiceLimit: Int,
+    val description: String,
+    val isAddOn: Boolean,
+    val displaySequence: Int,
+    val isActive: Boolean,
+    val isEnabled: Boolean
+)
