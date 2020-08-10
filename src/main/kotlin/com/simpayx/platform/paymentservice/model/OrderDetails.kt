@@ -19,7 +19,8 @@ data class Info(
         val status: String,
         val feedbackGiven: Boolean?,
         val needAssistance: Boolean?,
-        val activeParticipants: List<OrderedBy>?
+        val activeParticipants: List<OrderedBy>?,
+        val type: OrderType?
 )
 
 data class Items(
@@ -104,3 +105,8 @@ data class Customizations (
     val isActive: Boolean,
     val isEnabled: Boolean
 )
+
+enum class OrderType(type: String) {
+    GROUP("group"),
+    INDIVIDUAL("individual")
+}
