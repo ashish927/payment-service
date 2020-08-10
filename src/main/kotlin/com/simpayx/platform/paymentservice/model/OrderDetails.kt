@@ -34,7 +34,7 @@ data class Items(
         val state: String,
         val additionalRequest: String?,
         val description: String,
-        val orderedBy: OrderedBy,
+        val orderedBy: OrderedBy?,
         val rejectReason: String,
         val customizations: List<Customizations>
 
