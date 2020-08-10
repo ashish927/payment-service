@@ -43,7 +43,7 @@ data class Items(
 data class OrderedBy(
         val journeyLocation: String?,
         val sessionId: String?,
-        val participantName: String?
+        val participantName: JourneyLocation?
 )
 
 data class Feedback(
@@ -109,4 +109,10 @@ data class Customizations (
 enum class OrderType(type: String) {
     GROUP("group"),
     INDIVIDUAL("individual")
+}
+
+
+enum class JourneyLocation(location: String) {
+    DINERS_JOURNEY("diners"),
+    ORDER_JOURNEY("order")
 }
