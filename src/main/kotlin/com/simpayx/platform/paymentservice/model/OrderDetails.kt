@@ -20,7 +20,7 @@ data class Info(
         val feedbackGiven: Boolean?,
         val needAssistance: Boolean?,
         val activeParticipants: List<OrderedBy>?,
-        val type: OrderType?
+        val type: String?
 )
 
 data class Items(
@@ -43,7 +43,7 @@ data class Items(
 data class OrderedBy(
         val journeyLocation: String?,
         val sessionId: String?,
-        val participantName: JourneyLocation?
+        val participantName: String?
 )
 
 data class Feedback(
@@ -105,14 +105,3 @@ data class Customizations (
     val isActive: Boolean,
     val isEnabled: Boolean
 )
-
-enum class OrderType(type: String) {
-    GROUP("group"),
-    INDIVIDUAL("individual")
-}
-
-
-enum class JourneyLocation(location: String) {
-    DINERS_JOURNEY("diners"),
-    ORDER_JOURNEY("order")
-}
