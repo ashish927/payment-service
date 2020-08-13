@@ -36,10 +36,7 @@ class PaymentStub {
                 "bi-123-456",
                 "mi-123-457",
                 null,
-                null,
-                null,
-                getBillingInfo(),
-                null
+                getBillingInfo()
         )
         return orderDetails
     }
