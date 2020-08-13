@@ -1,5 +1,6 @@
 package com.simpayx.platform.paymentservice.configuration
 
+import com.fasterxml.jackson.databind.DeserializationFeature
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.module.kotlin.registerKotlinModule
 import com.google.auth.oauth2.GoogleCredentials
@@ -25,7 +26,7 @@ class BeanConfiguration(
                 .setProjectId(projectId)
                 .build()
         FirebaseApp.initializeApp(options)
-        return FirestoreClient.getFirestore();
+        return FirestoreClient.getFirestore()
     }
 
     @Bean
@@ -35,6 +36,8 @@ class BeanConfiguration(
 
     @Bean
     fun objectMapper(): ObjectMapper {
-        return ObjectMapper().registerKotlinModule()
+        return ObjectMapper()
+                .registerKotlinModule()
+                .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
     }
 }

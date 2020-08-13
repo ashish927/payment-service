@@ -17,10 +17,11 @@ class FirestoreRepository(
 
     fun findOrderById(id: String): OrderDetails {
         val orderCollection = db.collection(collection)
+
         return Optional.ofNullable(orderCollection.document(id))
                 .map { it.get() }
                 .map { it.get() }
                 .map { objectMapper.convertValue(it.data, OrderDetails::class.java) }
-                .orElseThrow { NoSuchElementException("No order found for orderId : "+id)  }
+                .orElseThrow { NoSuchElementException("No order found for orderId : $id")  }
     }
 }
