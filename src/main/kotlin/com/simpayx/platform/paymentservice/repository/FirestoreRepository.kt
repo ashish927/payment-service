@@ -17,7 +17,6 @@ class FirestoreRepository(
 ) {
 
     fun findOrderById(id: String): OrderDetails {
-        objectMapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
         val orderCollection = db.collection(collection)
 
         return Optional.ofNullable(orderCollection.document(id))
