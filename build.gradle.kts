@@ -28,9 +28,8 @@ dependencies {
 	implementation("com.google.firebase:firebase-admin:6.14.0")
     implementation (group = "com.fasterxml.jackson.module", name= "jackson-module-kotlin", version= "2.11.1")
 
-    implementation( group = "org.slf4j", name = "slf4j-api", version = "1.7.30")
-    testImplementation( group = "ch.qos.logback", name = "logback-classic", version = "1.2.3")
-    implementation(group = "ch.qos.logback", name = "logback-core", version = "1.2.3")
+    implementation(group = "org.aspectj", name = "aspectjweaver", version = "1.9.6")
+    implementation(group = "net.logstash.logback", name = "logstash-logback-encoder", version = "6.4")
 
 
     testImplementation("org.codehaus.groovy:groovy-all:2.5.8")
