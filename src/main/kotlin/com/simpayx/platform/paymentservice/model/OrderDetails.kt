@@ -12,7 +12,7 @@ data class BillingInfo(
         val taxes: List<Taxes>?,
         val charges: List<Charges>?,
         val discounts: List<Discounts>?,
-        val taxableAmount: Int?,
+        val taxableAmount: Int,
         val totalWithCharges: Int?,
         val totalWithTax: Int?,
         val tipAmount: Int?,

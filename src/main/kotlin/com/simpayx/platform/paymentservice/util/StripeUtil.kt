@@ -26,7 +26,8 @@ class StripeUtil(
             settlementAccount: SettlementAccount
     ): PaymentIntent {
         val totalAmount = orderDetails.billingInfo.finalTotal.toLong()
-        val transferAmount = calculateTransferAmount(totalAmount, settlementAccount.platformFees)
+        val taxableAmount = orderDetails.billingInfo.taxableAmount.toLong()
+        val transferAmount = calculateTransferAmount(totalAmount, taxableAmount, settlementAccount.platformFees)
         val params = PaymentIntentCreateParams.builder()
                 .setCurrency(orderDetails.billingInfo.currency)
                 .setAmount(totalAmount)
@@ -48,8 +49,9 @@ class StripeUtil(
         return PaymentIntent.retrieve(paymentRequest.paymentIntentId)
     }
 
-    private fun calculateTransferAmount(totalAmount: Long, platformFees: Double): Long {
-        val simpayxFee = (totalAmount - transactionCharge) * platformFees / 100
-        return (totalAmount - simpayxFee - transactionCharge).roundToLong()
+    private fun calculateTransferAmount(totalAmount: Long, taxableAmount: Long, platformFees: Double): Long {
+        val simpayxCharge = (taxableAmount * transactionCharge)/100
+        val merchantAmount = (totalAmount - simpayxCharge) * (1 - platformFees).roundToLong()
+        return merchantAmount
     }
 }
