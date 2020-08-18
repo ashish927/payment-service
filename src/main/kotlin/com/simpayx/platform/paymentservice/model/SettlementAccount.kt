@@ -6,7 +6,7 @@ data class SettlementAccount(
 ) {
     var id: String? = null
     var accountId: String? = null
-    var platformFees: Double = 9.9
+    var platformFees: Double = 2.15
     var isActive: Boolean = true
     var additionalInfo = mutableMapOf<String, String>()
 
