@@ -7,7 +7,7 @@ server:
     context-path: "/payment"
 simpayx:
   transaction:
-   charge: 9.9
+   charge: 2.15
 stripe:
   api:
     key: ${STRIPE.API.KEY:sk_test_zIX7njnzx19pOjGBJghkHId6}
