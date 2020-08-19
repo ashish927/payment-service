@@ -15,7 +15,7 @@ firestore:
   project:
     id: ${FIRESTORE.PROJECT.ID:simpayx}
   order:
-    collection: ${FIRESTORE.ORDER.COLLECTION:OrderItems}
+    collection: ${FIRESTORE.ORDER.COLLECTION:Orders}
 merchant:
   settlement:
     service:
