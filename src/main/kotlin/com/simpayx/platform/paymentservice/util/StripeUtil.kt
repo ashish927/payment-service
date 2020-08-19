@@ -13,7 +13,7 @@ import kotlin.math.roundToLong
 @Component
 class StripeUtil(
         @Value("\${stripe.api.key}") private val apiKey: String,
-        @Value("\${simpayx.transaction.charge}") private val simpayxCharge: Int
+        @Value("\${simpayx.transaction.charge}") private val simpayxCharge: Double
 ) {
 
     init {
@@ -51,7 +51,6 @@ class StripeUtil(
 
     private fun calculateTransferAmount(totalAmount: Long, taxableAmount: Long, platformFees: Double): Long {
         val transactionFee = (taxableAmount * platformFees)/100
-        val merchantCharge = ((totalAmount - transactionFee) * (1 - simpayxCharge)).roundToLong()
-        return merchantCharge
+        return ((totalAmount - transactionFee) * ((100 - simpayxCharge)/100)).roundToLong()
     }
 }
