@@ -5,9 +5,6 @@ server:
   port: ${PORT:9010}
   servlet:
     context-path: "/payment"
-simpayx:
-  transaction:
-   charge: 9.9
 stripe:
   api:
     key: ${STRIPE.API.KEY:sk_test_zIX7njnzx19pOjGBJghkHId6}
