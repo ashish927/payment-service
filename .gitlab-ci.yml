@@ -3,6 +3,8 @@ services:
 
 variables:
   DOCKER_DRIVER: overlay2
+  DOCKER_HOST: tcp://localhost:2375
+  DOCKER_TLS_CERTDIR: ""
   CONTAINER_IMAGE: $CI_REGISTRY/innovect-products/simpayx/$CI_PROJECT_NAME
 
 stages:
