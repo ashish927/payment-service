@@ -63,9 +63,9 @@ class PaymentStub {
     }
 
     static SettlementAccount getSettlementAmount() {
-        SettlementAccount settlementAccount = new SettlementAccount("bi-123-456", SettlementAccount.AccountType.STRIPE)
-        settlementAccount.accountId = "test-connected-id"
-        settlementAccount.platformFees = 9.9
+        def accountId = "test-connected-id\""
+        def platformFees = 9.9D
+        SettlementAccount settlementAccount = new SettlementAccount("bi-123-456",SettlementAccount.AccountType.STRIPE, "Id-001",accountId,platformFees,true,new HashMap<String, String>(),2.15D)
         return settlementAccount
     }
 }

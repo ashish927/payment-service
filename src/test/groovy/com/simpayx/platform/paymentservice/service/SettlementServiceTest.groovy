@@ -11,9 +11,9 @@ class SettlementServiceTest extends Specification {
     SettlementService settlementService
 
     RestTemplate restTemplate = Mock {
-        SettlementAccount settlementAccount = new SettlementAccount("BI-123", SettlementAccount.AccountType.STRIPE)
-        settlementAccount.accountId = "acc_123_456"
-        settlementAccount.platformFees = 9.9D
+        def accountId = "acc_123_456"
+        def platformFees = 9.9D
+        SettlementAccount settlementAccount = new SettlementAccount("BI-123",SettlementAccount.AccountType.STRIPE, "Id-001",accountId,platformFees,true,new HashMap<String, String>(),2.15D)
         getForEntity(_ as String, _ as Class<List<SettlementAccount>>, _ as Map<String, ?>) >>
                 new ResponseEntity(Collections.singletonList(settlementAccount) as SettlementService.SettlementAccountList, HttpStatus.OK)
     }
