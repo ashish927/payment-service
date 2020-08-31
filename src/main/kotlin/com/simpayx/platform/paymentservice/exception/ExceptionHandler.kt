@@ -50,11 +50,4 @@ class ExceptionHandler {
         return ResponseEntity(mapOf("message" to exception.message), HttpStatus.EXPECTATION_FAILED)
     }
 
-    @ExceptionHandler(Exception::class)
-    @Order(Ordered.LOWEST_PRECEDENCE)
-    fun handleException(exception: Exception): ResponseEntity<Any> {
-        logger.error(exception.message, exception)
-        return ResponseEntity(mapOf("message" to exception.message), HttpStatus.INTERNAL_SERVER_ERROR)
-    }
-
 }
