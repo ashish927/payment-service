@@ -34,4 +34,16 @@ class StripeUtilTest extends Specification {
         result == 212
     }
 
+    def"calculateTransferAmount: Zero simpayx platform fee"(){
+        given:
+        def totalAmount = 240
+        def taxableAmount = 200
+        def platformFees = 0d
+        def simpayxCharge = 9.9d
+        when:
+        def result = stripeUtil.calculateTransferAmount(totalAmount,taxableAmount,platformFees,simpayxCharge)
+        then:
+        result == 216
+    }
+
 }
