@@ -26,7 +26,7 @@ class MerchantServiceAdapter(
         uriVariable["businessId"] = businessId
 
         val settlementAccount = restTemplate
-                .getForEntity("$merchantServiceBaseUrl/settlementAccount", SettlementAccountList::class.java, uriVariable)
+                .getForEntity("$merchantServiceBaseUrl/settlementaccounts", SettlementAccountList::class.java, uriVariable)
 
         return Optional.ofNullable(settlementAccount.body)
                 .map {
