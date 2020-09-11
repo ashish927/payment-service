@@ -6,21 +6,21 @@ import org.springframework.http.ResponseEntity
 import org.springframework.web.client.RestTemplate
 import spock.lang.Specification
 
-class SettlementServiceTest extends Specification {
+class MerchantServiceAdapterTest extends Specification {
 
-    SettlementService settlementService
+    MerchantServiceAdapter settlementService
 
     RestTemplate restTemplate = Mock {
         def accountId = "acc_123_456"
         def platformFees = 9.9D
         SettlementAccount settlementAccount = new SettlementAccount("BI-123",SettlementAccount.AccountType.STRIPE, "Id-001",accountId,platformFees,true,new HashMap<String, String>(),2.15D)
         getForEntity(_ as String, _ as Class<List<SettlementAccount>>, _ as Map<String, ?>) >>
-                new ResponseEntity(Collections.singletonList(settlementAccount) as SettlementService.SettlementAccountList, HttpStatus.OK)
+                new ResponseEntity(Collections.singletonList(settlementAccount) as MerchantServiceAdapter.SettlementAccountList, HttpStatus.OK)
     }
 
 
     def setup() {
-        settlementService = new SettlementService(restTemplate, "test/settlement")
+        settlementService = new MerchantServiceAdapter(restTemplate, "test/settlement")
     }
 
     def "findByBusinessIdAndMerchantId: Should return settlement account details for businessId and merchantd"() {
@@ -29,7 +29,7 @@ class SettlementServiceTest extends Specification {
         String merchantId = "MR-123"
 
         when:
-        def result = settlementService.findByBusinessIdAndMerchantId(businessId, merchantId, SettlementAccount.AccountType.STRIPE)
+        def result = settlementService.getSettlementAccount(businessId, merchantId, SettlementAccount.AccountType.STRIPE)
 
         then:
         result != null

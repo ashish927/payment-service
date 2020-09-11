@@ -15,5 +15,11 @@ data class SettlementAccount(
     }
 }
 
+data class Business(
+        var id: String,
+        var merchantId: String?
+) {
 
+    var platformFees: Double = 0.0
+}
 

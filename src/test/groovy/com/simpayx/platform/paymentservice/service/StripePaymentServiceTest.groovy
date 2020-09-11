@@ -1,6 +1,6 @@
 package com.simpayx.platform.paymentservice.service
 
-
+import com.simpayx.platform.paymentservice.model.Business
 import com.simpayx.platform.paymentservice.model.OrderDetails
 import com.simpayx.platform.paymentservice.model.PaymentRequest
 import com.simpayx.platform.paymentservice.model.PaymentStatus
@@ -17,14 +17,14 @@ import static com.simpayx.platform.paymentservice.stub.PaymentStub.*
 class StripePaymentServiceTest extends Specification {
     StripePaymentService stripePaymentService
     FirestoreRepository mockFirestoreRepository
-    SettlementService mockSettlementService
+    MerchantServiceAdapter mockMerchantServiceAdapter
     StripeUtil mockStripeUtil
 
     def setup() {
         mockFirestoreRepository = Mock(FirestoreRepository)
-        mockSettlementService = Mock(SettlementService)
+        mockMerchantServiceAdapter = Mock(MerchantServiceAdapter)
         mockStripeUtil = Mock(StripeUtil)
-        stripePaymentService = new StripePaymentService(mockFirestoreRepository, mockSettlementService, mockStripeUtil)
+        stripePaymentService = new StripePaymentService(mockFirestoreRepository, mockMerchantServiceAdapter, mockStripeUtil)
     }
 
     def "charge: Should return success payment response when authentication not required"() {
@@ -35,15 +35,23 @@ class StripePaymentServiceTest extends Specification {
                 null,
                 "ord-123")
         def paymentResponse = getPaymentResponse()
+
         OrderDetails orderDetails = getOrderDetails()
+
         SettlementAccount settlementAccount = getSettlementAmount()
+        Business business = new Business("bid1", "mid1")
+        business.platformFees = 0.0
+
         PaymentIntent paymentIntent = getPaymentIntent()
+
         when:
         def result = stripePaymentService.charge(paymentRequest)
         then:
         1 * mockFirestoreRepository.findOrderById(_ as String) >> orderDetails
-        1 * mockSettlementService.findByBusinessIdAndMerchantId(_ as String, _ as String, _ as SettlementAccount.AccountType) >> settlementAccount
-        1 * mockStripeUtil.createPaymentIntent(_ as OrderDetails, _ as PaymentRequest, _ as SettlementAccount) >> paymentIntent
+        1 * mockMerchantServiceAdapter.getSettlementAccount(_ as String, _ as String, _ as SettlementAccount.AccountType) >> settlementAccount
+        1 * mockMerchantServiceAdapter.getBusiness(_ as String, _ as String) >> business
+        1 * mockStripeUtil.createPaymentIntent(_ as OrderDetails, _ as PaymentRequest, _ as SettlementAccount, _ as Business) >> paymentIntent
+
         result.status == PaymentStatus.SUCCESS
         result.paymentIntentId != null
         result.message == "Payment complete"
@@ -59,16 +67,24 @@ class StripePaymentServiceTest extends Specification {
                 null,
                 "ord-123")
         def paymentResponse = getPaymentResponse()
+
         OrderDetails orderDetails = getOrderDetails()
+
         SettlementAccount settlementAccount = getSettlementAmount()
+        Business business = new Business("bid1", "mid1")
+        business.platformFees = 0.0
+
         PaymentIntent paymentIntent = getPaymentIntent()
+
         paymentIntent.status = "requires_action"
         when:
         def result = stripePaymentService.charge(paymentRequest)
         then:
         1 * mockFirestoreRepository.findOrderById(_ as String) >> orderDetails
-        1 * mockSettlementService.findByBusinessIdAndMerchantId(_ as String, _ as String, _ as SettlementAccount.AccountType) >> settlementAccount
-        1 * mockStripeUtil.createPaymentIntent(_ as OrderDetails, _ as PaymentRequest, _ as SettlementAccount) >> paymentIntent
+        1 * mockMerchantServiceAdapter.getSettlementAccount(_ as String, _ as String, _ as SettlementAccount.AccountType) >> settlementAccount
+        1 * mockMerchantServiceAdapter.getBusiness(_ as String, _ as String) >> business
+        1 * mockStripeUtil.createPaymentIntent(_ as OrderDetails, _ as PaymentRequest, _ as SettlementAccount, _ as Business) >> paymentIntent
+
         result.status == PaymentStatus.INCOMPLETE
         result.paymentIntentId != null
         result.message == "Authentication required"
@@ -96,7 +112,7 @@ class StripePaymentServiceTest extends Specification {
         def result = stripePaymentService.charge(paymentRequest)
         then:
         0 * mockFirestoreRepository.findOrderById(_ as String) >> orderDetails
-        0 * mockSettlementService.findByBusinessIdAndMerchantId(_ as String, _ as String, _ as SettlementAccount.AccountType) >> settlementAccount
+        0 * mockMerchantServiceAdapter.getSettlementAccount(_ as String, _ as String, _ as SettlementAccount.AccountType) >> settlementAccount
         1 * mockStripeUtil.retrievePaymentIntent( _ as PaymentRequest) >> paymentIntent
         1 * paymentIntent.confirm() >> paymentIntent
         2 * paymentIntent.getCharges() >> chargeCollection

@@ -1,5 +1,6 @@
 package com.simpayx.platform.paymentservice.util
 
+import com.simpayx.platform.paymentservice.model.Business
 import com.simpayx.platform.paymentservice.model.OrderDetails
 import com.simpayx.platform.paymentservice.model.PaymentRequest
 import com.simpayx.platform.paymentservice.model.SettlementAccount
@@ -22,11 +23,19 @@ class StripeUtil(
     fun createPaymentIntent(
             orderDetails: OrderDetails,
             paymentRequest: PaymentRequest,
-            settlementAccount: SettlementAccount
+            settlementAccount: SettlementAccount,
+            business: Business
     ): PaymentIntent {
         val totalAmount = orderDetails.billingInfo.finalTotal.toLong()
+
         val taxableAmount = orderDetails.billingInfo.taxableAmount.toLong()
-        val transferAmount = calculateTransferAmount(totalAmount, taxableAmount, settlementAccount.platformFees, settlementAccount.simPayXFee)
+
+        val transferAmount = calculateTransferAmount(
+                                            totalAmount,
+                                            taxableAmount,
+                                            business.platformFees,
+                                            settlementAccount.simPayXFee)
+
         val params = PaymentIntentCreateParams.builder()
                 .setCurrency(orderDetails.billingInfo.currency)
                 .setAmount(totalAmount)
@@ -41,6 +50,7 @@ class StripeUtil(
                 .putMetadata("orderId", orderDetails.id)
                 .putMetadata("businessId", orderDetails.businessId)
                 .build()
+
         return PaymentIntent.create(params)
     }
 

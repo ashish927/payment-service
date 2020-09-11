@@ -1,9 +1,6 @@
 package com.simpayx.platform.paymentservice.service
 
-import com.simpayx.platform.paymentservice.model.OrderDetails
-import com.simpayx.platform.paymentservice.model.PaymentRequest
-import com.simpayx.platform.paymentservice.model.PaymentResponse
-import com.simpayx.platform.paymentservice.model.PaymentStatus
+import com.simpayx.platform.paymentservice.model.*
 import com.simpayx.platform.paymentservice.model.SettlementAccount.AccountType.STRIPE
 import com.simpayx.platform.paymentservice.repository.FirestoreRepository
 import com.simpayx.platform.paymentservice.util.StripeUtil
@@ -14,7 +11,7 @@ import org.springframework.stereotype.Component
 @Component
 class StripePaymentService(
         private val firestoreRepository: FirestoreRepository,
-        private val settlementService: SettlementService,
+        private val merchantServiceAdapter: MerchantServiceAdapter,
         private val stripeUtil: StripeUtil
 ) : Payment {
 
@@ -28,10 +25,13 @@ class StripePaymentService(
     private fun initiatePayment(paymentRequest: PaymentRequest): PaymentIntent {
         val orderDetails: OrderDetails = firestoreRepository
                 .findOrderById(paymentRequest.orderId)
-        val settlementAccount = settlementService
-                .findByBusinessIdAndMerchantId(orderDetails.businessId, orderDetails.merchantId, STRIPE)
+        val settlementAccount = merchantServiceAdapter
+                .getSettlementAccount(orderDetails.businessId, orderDetails.merchantId, STRIPE)
+        val business = merchantServiceAdapter
+                .getBusiness(orderDetails.businessId, orderDetails.merchantId)
+
         return stripeUtil
-                .createPaymentIntent(orderDetails, paymentRequest, settlementAccount)
+                .createPaymentIntent(orderDetails, paymentRequest, settlementAccount, business)
     }
 
     private fun confirmPayment(paymentRequest: PaymentRequest): PaymentIntent {
