@@ -14,6 +14,5 @@ firestore:
   order:
     collection: ${FIRESTORE.ORDER.COLLECTION:Orders}
 merchant:
-  settlement:
-    service:
-      url: ${MERCHANT.SERVICE.URL:http://localhost:9001/merchant-service/merchants/{merchantId}/businesses/{businessId}}
+  service:
+    url: ${MERCHANT.SERVICE.URL:http://localhost:9001/merchant-service/merchants/{merchantId}/businesses/{businessId}}
