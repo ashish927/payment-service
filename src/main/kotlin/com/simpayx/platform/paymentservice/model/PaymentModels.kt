@@ -9,7 +9,7 @@ data class PaymentRequest(
         val orderId: String
 )
 
-class PaymentResponse {
+class PaymentResponse(paymentIntent: PaymentIntent) {
     val txnId: String
     val paymentIntentId: String
     val charges: String
@@ -19,7 +19,7 @@ class PaymentResponse {
     var actionRequired: Boolean = false
     var message: String = "No message"
 
-    constructor(paymentIntent: PaymentIntent) {
+    init {
         val chargesData = paymentIntent.charges.data
         txnId = if (chargesData.size > 0)
                 chargesData[0].balanceTransaction else "no txn"

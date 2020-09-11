@@ -12,7 +12,7 @@ import kotlin.collections.LinkedHashMap
 @Service
 class MerchantServiceAdapter(
         private val restTemplate: RestTemplate,
-        @Value("\${merchant.settlement.service.url}") private val settlementServiceUrl: String
+        @Value("\${merchant.service.url}") private val merchantServiceBaseUrl: String
 ) {
     class SettlementAccountList : MutableList<SettlementAccount> by ArrayList()
 
@@ -22,11 +22,11 @@ class MerchantServiceAdapter(
             accountType: SettlementAccount.AccountType
     ): SettlementAccount {
         val uriVariable = LinkedHashMap<String, String>()
-        uriVariable.put("merchantId", merchantId)
-        uriVariable.put("businessId", businessId)
+        uriVariable["merchantId"] = merchantId
+        uriVariable["businessId"] = businessId
 
         val settlementAccount = restTemplate
-                .getForEntity(settlementServiceUrl, SettlementAccountList::class.java, uriVariable)
+                .getForEntity("$merchantServiceBaseUrl/settlementAccount", SettlementAccountList::class.java, uriVariable)
 
         return Optional.ofNullable(settlementAccount.body)
                 .map {
@@ -46,11 +46,11 @@ class MerchantServiceAdapter(
             merchantId: String
     ): Business {
         val uriVariable = LinkedHashMap<String, String>()
-        uriVariable.put("merchantId", merchantId)
-        uriVariable.put("businessId", businessId)
+        uriVariable["merchantId"] = merchantId
+        uriVariable["businessId"] = businessId
 
         val business = restTemplate
-                .getForEntity(settlementServiceUrl, Business::class.java, uriVariable)
+                .getForEntity(merchantServiceBaseUrl, Business::class.java, uriVariable)
 
         return Optional.ofNullable(business.body)
                 .orElseThrow {
