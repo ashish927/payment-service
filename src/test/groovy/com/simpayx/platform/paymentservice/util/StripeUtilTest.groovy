@@ -43,7 +43,7 @@ class StripeUtilTest extends Specification {
         when:
         def result = stripeUtil.calculateTransferAmount(totalAmount,taxableAmount,platformFees,simpayxCharge)
         then:
-        result == 48
+        result == 40
     }
 
     def"calculateTransferAmount: Zero simpayx platform fee"(){
@@ -55,7 +55,7 @@ class StripeUtilTest extends Specification {
         when:
         def result = stripeUtil.calculateTransferAmount(totalAmount,taxableAmount,platformFees,simpayxCharge)
         then:
-        result == 216
+        result == 48
     }
 
 }
