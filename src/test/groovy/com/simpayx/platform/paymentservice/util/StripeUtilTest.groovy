@@ -12,8 +12,8 @@ class StripeUtilTest extends Specification {
 
     def"calculateTransferAmount: Scenario 1"(){
         given:
-        def totalAmount = 120l
-        def taxableAmount = 100l
+        def totalAmount = 120d
+        def taxableAmount = 100d
         def platformFees = 2.15d
         def simpayxCharge = 9.9d
         when:
@@ -24,26 +24,38 @@ class StripeUtilTest extends Specification {
 
     def"calculateTransferAmount: Scenario 2"(){
         given:
-        def totalAmount = 240
-        def taxableAmount = 200
-        def platformFees = 2.15d
-        def simpayxCharge = 9.9d
+        double totalAmount = 44
+        double taxableAmount = 35
+        double platformFees = 0.0
+        double simpayxCharge = 9.9
         when:
         def result = stripeUtil.calculateTransferAmount(totalAmount,taxableAmount,platformFees,simpayxCharge)
         then:
-        result == 212
+        result == 40
+    }
+
+    def"calculateTransferAmount: Scenario 3"(){
+        given:
+        double totalAmount = 44
+        double taxableAmount = 35
+        double platformFees = 0.0
+        double simpayxCharge = 9.9
+        when:
+        def result = stripeUtil.calculateTransferAmount(totalAmount,taxableAmount,platformFees,simpayxCharge)
+        then:
+        result == 40
     }
 
     def"calculateTransferAmount: Zero simpayx platform fee"(){
         given:
-        def totalAmount = 240
-        def taxableAmount = 200
+        def totalAmount = 53.51d
+        def taxableAmount = 41.85d
         def platformFees = 0d
         def simpayxCharge = 9.9d
         when:
         def result = stripeUtil.calculateTransferAmount(totalAmount,taxableAmount,platformFees,simpayxCharge)
         then:
-        result == 216
+        result == 48
     }
 
 }
