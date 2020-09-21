@@ -38,7 +38,7 @@ class StripeUtil(
 
         val params = PaymentIntentCreateParams.builder()
                 .setCurrency(orderDetails.billingInfo.currency)
-                .setAmount(totalAmount.toLong())
+                .setAmount(totalAmount.roundToLong())
                 .setPaymentMethod(paymentRequest.paymentMethodId)
                 .setConfirm(true)
                 .setConfirmationMethod(PaymentIntentCreateParams.ConfirmationMethod.MANUAL)
