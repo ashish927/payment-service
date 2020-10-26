@@ -9,7 +9,7 @@ data class SettlementAccount(
     var isActive: Boolean = true
     var additionalInfo = mutableMapOf<String, String>()
 
-    var fixedFee = 30
+    var fixedFee = 35
     var simPayXFee = 4.99
     var platformFees: Double = 2.15
 

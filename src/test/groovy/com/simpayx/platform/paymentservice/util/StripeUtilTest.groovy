@@ -7,11 +7,11 @@ class StripeUtilTest extends Specification {
 
     StripeUtil stripeUtil
 
-    def setup(){
+    def setup() {
         stripeUtil = new StripeUtil("TestKey")
     }
 
-    def"calculateTransferAmount: Scenario 1"(){
+    def "calculateTransferAmount: Scenario 1"() {
         given:
         def totalAmount = 1200l
         def taxableAmount = 1000l
@@ -19,30 +19,30 @@ class StripeUtilTest extends Specification {
 
         def settlementAccount = new SettlementAccount("BID1", SettlementAccount.AccountType.STRIPE)
         settlementAccount.simPayXFee = 4.99
-        settlementAccount.fixedFee = 30
+        settlementAccount.fixedFee = 35
 
         when:
-        def result = stripeUtil.calculateTransferAmount(totalAmount,taxableAmount,platformFees,settlementAccount)
+        def result = stripeUtil.calculateTransferAmount(totalAmount, taxableAmount, platformFees, settlementAccount)
         then:
-        result == 1090
+        result == 1085
     }
 
-    def"calculateTransferAmount: Scenario 2"(){
+    def "calculateTransferAmount: Scenario 2"() {
         given:
         def totalAmount = 2400
         def taxableAmount = 2000
         def platformFees = 2.15d
         def settlementAccount = new SettlementAccount("BID1", SettlementAccount.AccountType.STRIPE)
         settlementAccount.simPayXFee = 4.99
-        settlementAccount.fixedFee = 30
+        settlementAccount.fixedFee = 35
 
         when:
-        def result = stripeUtil.calculateTransferAmount(totalAmount,taxableAmount,platformFees,settlementAccount)
+        def result = stripeUtil.calculateTransferAmount(totalAmount, taxableAmount, platformFees, settlementAccount)
         then:
-        result == 2209
+        result == 2204
     }
 
-    def"calculateTransferAmount: Zero simpayx platform fee"(){
+    def "calculateTransferAmount: Zero simpayx platform fee"() {
         given:
         def totalAmount = 2400
         def taxableAmount = 2000
@@ -50,12 +50,12 @@ class StripeUtilTest extends Specification {
 
         def settlementAccount = new SettlementAccount("BID1", SettlementAccount.AccountType.STRIPE)
         settlementAccount.simPayXFee = 4.99
-        settlementAccount.fixedFee = 30
+        settlementAccount.fixedFee = 35
 
         when:
-        def result = stripeUtil.calculateTransferAmount(totalAmount,taxableAmount,platformFees,settlementAccount)
+        def result = stripeUtil.calculateTransferAmount(totalAmount, taxableAmount, platformFees, settlementAccount)
         then:
-        result == 2250
+        result == 2245
     }
 
 }
