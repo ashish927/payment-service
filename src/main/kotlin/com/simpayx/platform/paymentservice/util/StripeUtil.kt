@@ -34,7 +34,7 @@ class StripeUtil(
                                             totalAmount,
                                             taxableAmount,
                                             business.platformFees,
-                                            settlementAccount.simPayXFee)
+                                            settlementAccount)
 
         val params = PaymentIntentCreateParams.builder()
                 .setCurrency(orderDetails.billingInfo.currency)
@@ -62,9 +62,10 @@ class StripeUtil(
             totalAmount: Long,
             taxableAmount: Long,
             platformFees: Double,
-            simpayxCharge: Double
+            settlementAccount: SettlementAccount
     ): Long {
         val transactionFee = (taxableAmount * platformFees)/100
-        return ((totalAmount - transactionFee) * ((100 - simpayxCharge)/100)).roundToLong()
+        val simpayxFee = ((totalAmount - transactionFee) * (settlementAccount.simPayXFee /100)) + settlementAccount.fixedFee
+        return (totalAmount - simpayxFee - transactionFee).roundToLong()
     }
 }
