@@ -12,7 +12,7 @@ firestore:
   project:
     id: ${FIRESTORE.PROJECT.ID:simpayx}
   order:
-    collection: ${FIRESTORE.ORDER.COLLECTION:Orders}
+    collection: ${FIRESTORE.ORDER.COLLECTION:SimpayxOrders}
 merchant:
   service:
     url: ${MERCHANT.SERVICE.URL:http://localhost:9001/merchant-service/merchants/{merchantId}/businesses/{businessId}}
