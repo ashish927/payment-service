@@ -30,10 +30,11 @@ class StripeUtil(
 
         val taxableAmount = orderDetails.billingInfo.taxableAmount.toLong()
 
+        val platform=business.businessAttributes.servicePlatforms.find { it.type==orderDetails.type }
         val transferAmount = calculateTransferAmount(
                                             totalAmount,
                                             taxableAmount,
-                                            business.platformFees,
+                                            platform!!.platformFees,
                                             settlementAccount)
 
         val params = PaymentIntentCreateParams.builder()

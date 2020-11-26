@@ -1,5 +1,7 @@
 package com.simpayx.platform.paymentservice.model
 
+import java.time.LocalTime
+
 data class SettlementAccount(
         var businessId: String,
         val accountType: AccountType
@@ -21,8 +23,17 @@ data class SettlementAccount(
 data class Business(
         var id: String,
         var merchantId: String?
-) {
 
-    var platformFees: Double = 0.0
+) {
+    var businessAttributes = BusinessAttribute()
+
 }
 
+class BusinessAttribute {
+    var servicePlatforms = linkedSetOf<ServicePlatform>()
+}
+
+class ServicePlatform(
+        var type: String,
+        var platformFees: Double
+)

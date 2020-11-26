@@ -5,7 +5,8 @@ data class OrderDetails(
         val businessId: String,
         val merchantId: String,
         val resourceId: String?,
-        val billingInfo: BillingInfo
+        val billingInfo: BillingInfo,
+        val type:String
 )
 
 data class BillingInfo(
