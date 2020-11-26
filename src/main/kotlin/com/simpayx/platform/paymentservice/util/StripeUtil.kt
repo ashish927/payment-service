@@ -26,19 +26,18 @@ class StripeUtil(
             settlementAccount: SettlementAccount,
             business: Business
     ): PaymentIntent {
-        val totalAmount = orderDetails.billingInfo.finalTotal.toLong()
+        val totalAmount = orderDetails.grandTotal.toLong()
 
-        val taxableAmount = orderDetails.billingInfo.taxableAmount.toLong()
-
-        val platform=business.businessAttributes.servicePlatforms.find { it.type==orderDetails.type }
+        val taxableAmount = orderDetails.taxableAmount.toLong()
+        val platform = business.businessAttributes.servicePlatforms.find { it.type == orderDetails.platform }
         val transferAmount = calculateTransferAmount(
-                                            totalAmount,
-                                            taxableAmount,
-                                            platform!!.platformFees,
-                                            settlementAccount)
+                totalAmount,
+                taxableAmount,
+                platform?.platformFees ?: 0.0,
+                settlementAccount)
 
         val params = PaymentIntentCreateParams.builder()
-                .setCurrency(orderDetails.billingInfo.currency)
+                .setCurrency(orderDetails.currency)
                 .setAmount(totalAmount)
                 .setPaymentMethod(paymentRequest.paymentMethodId)
                 .setConfirm(true)
@@ -65,8 +64,8 @@ class StripeUtil(
             platformFees: Double,
             settlementAccount: SettlementAccount
     ): Long {
-        val transactionFee = (taxableAmount * platformFees)/100
-        val simpayxFee = ((totalAmount - transactionFee) * (settlementAccount.simPayXFee /100)) + settlementAccount.fixedFee
+        val transactionFee = (taxableAmount * platformFees) / 100
+        val simpayxFee = ((totalAmount - transactionFee) * (settlementAccount.simPayXFee / 100)) + settlementAccount.fixedFee
         return (totalAmount - simpayxFee - transactionFee).roundToLong()
     }
 }

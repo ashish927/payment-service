@@ -40,7 +40,7 @@ class StripePaymentServiceTest extends Specification {
 
         SettlementAccount settlementAccount = getSettlementAmount()
         Business business = new Business("bid1", "mid1")
-        business.platformFees = 0.0
+
 
         PaymentIntent paymentIntent = getPaymentIntent()
 
@@ -72,7 +72,6 @@ class StripePaymentServiceTest extends Specification {
 
         SettlementAccount settlementAccount = getSettlementAmount()
         Business business = new Business("bid1", "mid1")
-        business.platformFees = 0.0
 
         PaymentIntent paymentIntent = getPaymentIntent()
 

@@ -5,38 +5,10 @@ data class OrderDetails(
         val businessId: String,
         val merchantId: String,
         val resourceId: String?,
-        val billingInfo: BillingInfo,
-        val type:String
-)
-
-data class BillingInfo(
-        val taxes: List<Taxes>?,
-        val charges: List<Charges>?,
-        val discounts: List<Discounts>?,
+        val currency: String?,
         val taxableAmount: Int,
-        val totalWithCharges: Int?,
-        val totalWithTax: Int?,
-        val tipAmount: Int?,
-        val totalTax: Int?,
-        val totalDiscount: Int?,
-        val currency: String,
-        val paymentMethod: String,
-        val paymentStatus: String?,
-        val transactionId: String?,
-        val finalTotal: Int
+        val grandTotal: Int,
+        val platform:String
 )
 
-data class Discounts(
-        val description: String,
-        val value: Int
-)
 
-data class Taxes(
-        val type: String,
-        val value: Int
-)
-
-data class Charges(
-        val type: String,
-        val value: Int
-)

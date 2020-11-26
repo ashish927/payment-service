@@ -35,31 +35,13 @@ class PaymentStub {
                 "ord-123-456",
                 "bi-123-456",
                 "mi-123-457",
-                null,
-                getBillingInfo()
+                "rsc-001",
+                "USA",
+                1000,
+                1020,
+                "DINE_IN"
         )
         return orderDetails
-    }
-
-    static BillingInfo getBillingInfo() {
-        return new BillingInfo(
-                null,
-                null,
-                null,
-                1200,
-                1300,
-                1700,
-                null,
-                null,
-                null,
-                "usd",
-                "card",
-                "Inprogress",
-                "txn-123",
-                1200
-        )
-
-
     }
 
     static SettlementAccount getSettlementAmount() {
