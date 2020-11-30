@@ -8,7 +8,7 @@ data class OrderDetails(
         val currency: String?,
         val taxableAmount: Int,
         val grandTotal: Int,
-        val platform:String
+        val platformType:String
 )
 
 

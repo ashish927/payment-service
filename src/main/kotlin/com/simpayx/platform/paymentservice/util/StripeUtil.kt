@@ -29,7 +29,7 @@ class StripeUtil(
         val totalAmount = orderDetails.grandTotal.toLong()
 
         val taxableAmount = orderDetails.taxableAmount.toLong()
-        val platform = business.businessAttributes.servicePlatforms.find { it.type == orderDetails.platform }
+        val platform = business.businessAttributes.servicePlatforms.find { it.type == orderDetails.platformType }
         val transferAmount = calculateTransferAmount(
                 totalAmount,
                 taxableAmount,
