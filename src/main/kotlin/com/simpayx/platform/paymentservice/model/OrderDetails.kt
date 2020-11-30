@@ -7,6 +7,8 @@ data class OrderDetails(
         val resourceId: String?,
         val currency: String?,
         val taxableAmount: Int,
-        val grandTotal: Int
+        val grandTotal: Int,
+        val platform:String
 )
+
 

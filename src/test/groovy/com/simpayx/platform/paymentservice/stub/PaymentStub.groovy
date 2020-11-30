@@ -39,6 +39,7 @@ class PaymentStub {
                 "USA",
                 1000,
                 1020,
+                "DINE_IN"
         )
         return orderDetails
     }
