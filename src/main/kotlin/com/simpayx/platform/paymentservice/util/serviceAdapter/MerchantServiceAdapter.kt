@@ -1,4 +1,4 @@
-package com.simpayx.platform.paymentservice.service
+package com.simpayx.platform.paymentservice.util.serviceAdapter
 
 import com.simpayx.platform.paymentservice.model.Business
 import com.simpayx.platform.paymentservice.model.SettlementAccount
@@ -9,11 +9,16 @@ import java.util.*
 import kotlin.NoSuchElementException
 import kotlin.collections.LinkedHashMap
 
-@Service
+@Service(value = "MerchantAdapter")
 class MerchantServiceAdapter(
-        private val restTemplate: RestTemplate,
-        @Value("\${merchant.service.url}") private val merchantServiceBaseUrl: String
+        restTemplate: RestTemplate,
+        @Value("\${merchant.service.url}") merchantServiceBaseUrl: String
+): ServiceAdapter(
+        "MerchantService",
+        restTemplate,
+        merchantServiceBaseUrl
 ) {
+
     class SettlementAccountList : MutableList<SettlementAccount> by ArrayList()
 
     fun getSettlementAccount(
@@ -26,7 +31,7 @@ class MerchantServiceAdapter(
         uriVariable["businessId"] = businessId
 
         val settlementAccount = restTemplate
-                .getForEntity("$merchantServiceBaseUrl/settlementaccounts", SettlementAccountList::class.java, uriVariable)
+                .getForEntity("$serviceBaseUrl/settlementaccounts", SettlementAccountList::class.java, uriVariable)
 
         return Optional.ofNullable(settlementAccount.body)
                 .map {
@@ -50,7 +55,7 @@ class MerchantServiceAdapter(
         uriVariable["businessId"] = businessId
 
         val business = restTemplate
-                .getForEntity(merchantServiceBaseUrl, Business::class.java, uriVariable)
+                .getForEntity(serviceBaseUrl, Business::class.java, uriVariable)
 
         return Optional.ofNullable(business.body)
                 .orElseThrow {

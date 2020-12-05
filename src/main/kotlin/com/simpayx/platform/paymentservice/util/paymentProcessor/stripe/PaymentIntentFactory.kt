@@ -1,8 +1,8 @@
-package com.simpayx.platform.paymentservice.util
+package com.simpayx.platform.paymentservice.util.paymentProcessor.stripe
 
 import com.simpayx.platform.paymentservice.model.Business
 import com.simpayx.platform.paymentservice.model.OrderDetails
-import com.simpayx.platform.paymentservice.model.PaymentRequest
+import com.simpayx.platform.paymentservice.model.StripePaymentRequest
 import com.simpayx.platform.paymentservice.model.SettlementAccount
 import com.stripe.Stripe
 import com.stripe.model.PaymentIntent
@@ -12,7 +12,7 @@ import org.springframework.stereotype.Component
 import kotlin.math.roundToLong
 
 @Component
-class StripeUtil(
+class PaymentIntentFactory(
         @Value("\${stripe.api.key}") private val apiKey: String
 ) {
 
@@ -20,26 +20,22 @@ class StripeUtil(
         Stripe.apiKey = apiKey
     }
 
-    fun createPaymentIntent(
+    fun create(
             orderDetails: OrderDetails,
-            paymentRequest: PaymentRequest,
+            stripePaymentRequest: StripePaymentRequest,
             settlementAccount: SettlementAccount,
             business: Business
     ): PaymentIntent {
-        val totalAmount = orderDetails.billingInfo.finalTotal.toLong()
-
-        val taxableAmount = orderDetails.billingInfo.taxableAmount.toLong()
-
         val transferAmount = calculateTransferAmount(
-                                            totalAmount,
-                                            taxableAmount,
+                                            orderDetails,
                                             business.platformFees,
-                                            settlementAccount)
+                                            settlementAccount
+                                    )
 
         val params = PaymentIntentCreateParams.builder()
                 .setCurrency(orderDetails.billingInfo.currency)
-                .setAmount(totalAmount)
-                .setPaymentMethod(paymentRequest.paymentMethodId)
+                .setAmount(orderDetails.billingInfo.finalTotal.toLong())
+                .setPaymentMethod(stripePaymentRequest.methodId)
                 .setConfirm(true)
                 .setConfirmationMethod(PaymentIntentCreateParams.ConfirmationMethod.MANUAL)
                 .setErrorOnRequiresAction(false)
@@ -54,18 +50,21 @@ class StripeUtil(
         return PaymentIntent.create(params)
     }
 
-    fun retrievePaymentIntent(paymentRequest: PaymentRequest): PaymentIntent {
-        return PaymentIntent.retrieve(paymentRequest.paymentIntentId)
+    fun retrieve(stripePaymentRequest: StripePaymentRequest): PaymentIntent {
+        return PaymentIntent.retrieve(stripePaymentRequest.intentId)
     }
 
     protected fun calculateTransferAmount(
-            totalAmount: Long,
-            taxableAmount: Long,
+            orderDetails: OrderDetails,
             platformFees: Double,
             settlementAccount: SettlementAccount
     ): Long {
-        val transactionFee = (taxableAmount * platformFees)/100
-        val simpayxFee = ((totalAmount - transactionFee) * (settlementAccount.simPayXFee /100)) + settlementAccount.fixedFee
+        val totalAmount = orderDetails.billingInfo.finalTotal.toLong()
+
+        val taxableAmount = orderDetails.billingInfo.taxableAmount.toLong()
+
+        val transactionFee = (taxableAmount * platformFees) / 100
+        val simpayxFee = ((totalAmount - transactionFee) * (settlementAccount.simPayXFee / 100)) + settlementAccount.fixedFee
         return (totalAmount - simpayxFee - transactionFee).roundToLong()
     }
 }

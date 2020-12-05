@@ -1,23 +1,24 @@
 package com.simpayx.platform.paymentservice.service
 
-import com.simpayx.platform.paymentservice.model.PaymentRequest
-import com.simpayx.platform.paymentservice.resource.PaymentService
+import com.simpayx.platform.paymentservice.model.StripePaymentRequest
+import com.simpayx.platform.paymentservice.util.paymentProcessor.PaymentProcessor
+import com.simpayx.platform.paymentservice.util.paymentProcessor.stripe.StripePaymentProcessor
 import spock.lang.Specification
 
 import static com.simpayx.platform.paymentservice.stub.PaymentStub.getPaymentResponse
 
-class PaymentServiceTest extends Specification {
-    StripePaymentService mockStripePaymentService
+class PaymentProcessorServiceTest extends Specification {
+    PaymentProcessor mockStripePaymentService
     PaymentService paymentService
 
     def setup() {
-        mockStripePaymentService = Mock(StripePaymentService)
-        paymentService = new PaymentService(mockStripePaymentService)
+        mockStripePaymentService = Mock(StripePaymentProcessor)
+        paymentService = new PaymentService()
     }
 
     def "charge: Should return success payment response"() {
         given:
-        def paymentRequest = new PaymentRequest("payment-method-id-123", null, null, "ord-123")
+        def paymentRequest = new StripePaymentRequest("payment-method-id-123", null, null, "ord-123")
         def paymentResponse = getPaymentResponse()
         when:
         def result = paymentService.charge(paymentRequest)

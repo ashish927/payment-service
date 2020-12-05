@@ -8,6 +8,7 @@ import com.google.cloud.firestore.Firestore
 import com.google.firebase.FirebaseApp
 import com.google.firebase.FirebaseOptions
 import com.google.firebase.cloud.FirestoreClient
+import com.simpayx.platform.paymentservice.util.serviceAdapter.ServiceAdapter
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.boot.web.client.RestTemplateBuilder
 import org.springframework.context.annotation.Bean
@@ -16,7 +17,8 @@ import org.springframework.web.client.RestTemplate
 
 @Configuration
 class BeanConfiguration(
-        @Value("\${firestore.project.id}") private val projectId: String
+        @Value("\${firestore.project.id}") private val projectId: String,
+        val serviceAdapters: List<ServiceAdapter>
 ) {
     @Bean
     fun initializeFireStore(): Firestore {
@@ -39,5 +41,16 @@ class BeanConfiguration(
         return ObjectMapper()
                 .registerKotlinModule()
                 .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
+    }
+
+
+    @Bean
+    fun serviceAdaptersByName(): Map<String, ServiceAdapter>{
+        val serviceAdaptersByName = mutableMapOf<String, ServiceAdapter>()
+        serviceAdapters.forEach { adapter ->
+            serviceAdaptersByName[adapter.name] = adapter
+        }
+
+        return serviceAdaptersByName
     }
 }

@@ -1,23 +1,25 @@
 package com.simpayx.platform.paymentservice.resource
 
-import com.simpayx.platform.paymentservice.model.PaymentRequest
+import com.simpayx.platform.paymentservice.model.StripePaymentRequest
 import com.simpayx.platform.paymentservice.model.PaymentStatus
+import com.simpayx.platform.paymentservice.service.PaymentService
+import com.simpayx.platform.paymentservice.util.paymentProcessor.PaymentProcessor
 import spock.lang.Specification
 
 import static com.simpayx.platform.paymentservice.stub.PaymentStub.getPaymentResponse
 
-class PaymentResourceTest extends Specification {
+class PaymentProcessorResourceTest extends Specification {
     PaymentService mockPaymentService
     PaymentResource paymentResource
 
     def setup() {
-        mockPaymentService = Mock(PaymentService)
+        mockPaymentService = Mock(PaymentProcessor)
         paymentResource = new PaymentResource(mockPaymentService)
     }
 
     def "charge: Should return success payment response when authentication not required"() {
         given:
-        def paymentRequest = new PaymentRequest(
+        def paymentRequest = new StripePaymentRequest("Stripe",
                 "payment-method-id-123",
                 null,
                 null,
@@ -32,7 +34,7 @@ class PaymentResourceTest extends Specification {
 
     def "charge: Should return incomplete payment response when authentication required"() {
         given:
-        def paymentRequest = new PaymentRequest(
+        def paymentRequest = new StripePaymentRequest("Stripe",
                 "payment-method-id-123",
                 null,
                 null,
@@ -49,9 +51,9 @@ class PaymentResourceTest extends Specification {
 
     def "charge: Should return success payment response when request comes after authentication with PaymentIntentId"() {
         given:
-        def paymentRequest = new PaymentRequest(
+        def paymentRequest = new StripePaymentRequest("Stripe",
+                "payment-method-id-123",
                 null,
-                "payment-intent-id-123",
                 null,
                 "ord-123")
         def paymentResponse = getPaymentResponse()

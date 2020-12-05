@@ -1,6 +1,7 @@
 package com.simpayx.platform.paymentservice.service
 
 import com.simpayx.platform.paymentservice.model.SettlementAccount
+import com.simpayx.platform.paymentservice.util.serviceAdapter.MerchantServiceAdapter
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import org.springframework.web.client.RestTemplate

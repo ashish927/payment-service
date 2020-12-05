@@ -1,35 +1,56 @@
 package com.simpayx.platform.paymentservice.model
 
+import com.stripe.model.Charge
 import com.stripe.model.PaymentIntent
 
-data class PaymentRequest(
-        val paymentMethodId: String?,
-        val paymentIntentId: String?,
-        val customerId: String?,
+
+abstract class PaymentRequest(
+        val paymentMode: String,
         val orderId: String
 )
 
-class PaymentResponse(paymentIntent: PaymentIntent) {
-    val txnId: String
-    val paymentIntentId: String
-    val charges: String
-    val paymentMethod: String
-    val clientSecret: String
-    var status: PaymentStatus = PaymentStatus.NONE
-    var actionRequired: Boolean = false
-    var message: String = "No message"
+class StripePaymentRequest(
+        paymentMode: String,
+        val methodId: String?,
+        val intentId: String?,
+        val customerId: String?,
+        orderId: String
+) : PaymentRequest(paymentMode,orderId)
 
-    init {
-        val chargesData = paymentIntent.charges.data
-        txnId = if (chargesData.size > 0)
-                chargesData[0].balanceTransaction else "no txn"
-        charges = if (chargesData.size > 0)
-            chargesData[0].amount.toString() else "no amount"
-        paymentIntentId = paymentIntent.id
-        paymentMethod = paymentIntent.paymentMethod
-        clientSecret = paymentIntent.clientSecret
-    }
+
+abstract class PaymentResponse(
+        val amount: Long,
+        val transactionId: String?
+){
+    var status: PaymentStatus = PaymentStatus.NONE
+    var message: String = ""
+    var isAdditionalActionRequired = false
 }
+
+class StripePaymentResponse(
+        paymentIntent: PaymentIntent
+) : PaymentResponse(
+        extractTransactionAmount(paymentIntent.charges.data),
+        extractTransactionId(paymentIntent.charges.data)
+) {
+    val intentId: String = paymentIntent.id
+    val clientSecret = paymentIntent.clientSecret
+}
+
+fun extractTransactionAmount(charges: MutableList<Charge>): Long {
+    return if (charges.size > 0)
+        charges[0].amount.toLong()
+    else
+        0
+}
+
+fun extractTransactionId(charges: MutableList<Charge>): String {
+    return if (charges.size > 0)
+        charges[0].balanceTransaction
+    else
+        ""
+}
+
 
 enum class PaymentStatus {
     SUCCESS, FAILED, INCOMPLETE, NONE

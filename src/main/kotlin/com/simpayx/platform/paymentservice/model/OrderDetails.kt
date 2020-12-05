@@ -8,22 +8,22 @@ data class OrderDetails(
         val billingInfo: BillingInfo
 )
 
-data class BillingInfo(
-        val taxes: List<Taxes>?,
-        val charges: List<Charges>?,
-        val discounts: List<Discounts>?,
-        val taxableAmount: Int,
-        val totalWithCharges: Int?,
-        val totalWithTax: Int?,
-        val tipAmount: Int?,
-        val totalTax: Int?,
-        val totalDiscount: Int?,
-        val currency: String,
-        val paymentMethod: String,
-        val paymentStatus: String?,
-        val transactionId: String?,
-        val finalTotal: Int
-)
+class BillingInfo{
+    var taxes: List<Taxes>? = null
+    var charges: List<Charges>? = null
+    var discounts: List<Discounts>?= null
+    var taxableAmount: Int = 0
+    var totalWithCharges: Int?= null
+    var totalWithTax: Int?= null
+    var tipAmount: Int?= null
+    var totalTax: Int?= null
+    var totalDiscount: Int?= null
+    var currency: String = ""
+    var paymentMethod: String = ""
+    var paymentStatus: String?= null
+    var transactionId: String?= null
+    var finalTotal: Int = 0
+}
 
 data class Discounts(
         val description: String,

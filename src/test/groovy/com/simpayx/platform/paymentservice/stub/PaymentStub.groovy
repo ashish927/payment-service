@@ -7,9 +7,9 @@ import com.stripe.model.PaymentIntent
 
 class PaymentStub {
 
-    static PaymentResponse getPaymentResponse() {
-        def paymentResponse = new PaymentResponse(getPaymentIntent())
-        paymentResponse.actionRequired = false
+    static StripePaymentResponse getPaymentResponse() {
+        def paymentResponse = new StripePaymentResponse(getPaymentIntent())
+        paymentResponse.additionalActionRequired = false
         paymentResponse.message = "Payment complete"
         paymentResponse.status = PaymentStatus.SUCCESS
         return paymentResponse
