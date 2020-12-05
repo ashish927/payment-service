@@ -1,9 +1,6 @@
 package com.simpayx.platform.paymentservice.util.paymentProcessor.stripe
 
-import com.simpayx.platform.paymentservice.model.Business
-import com.simpayx.platform.paymentservice.model.OrderDetails
-import com.simpayx.platform.paymentservice.model.StripePaymentRequest
-import com.simpayx.platform.paymentservice.model.SettlementAccount
+import com.simpayx.platform.paymentservice.model.*
 import com.stripe.Stripe
 import com.stripe.model.PaymentIntent
 import com.stripe.param.PaymentIntentCreateParams
@@ -26,15 +23,18 @@ class PaymentIntentFactory(
             settlementAccount: SettlementAccount,
             business: Business
     ): PaymentIntent {
+
+        val platform:ServicePlatform? = business.businessAttributes.servicePlatforms.find { it.type == orderDetails.platformType }
+
         val transferAmount = calculateTransferAmount(
                                             orderDetails,
-                                            business.platformFees,
+                                            platform?.platformFees?:0.0,
                                             settlementAccount
                                     )
 
         val params = PaymentIntentCreateParams.builder()
-                .setCurrency(orderDetails.billingInfo.currency)
-                .setAmount(orderDetails.billingInfo.finalTotal.toLong())
+                .setCurrency(orderDetails.currency)
+                .setAmount(orderDetails.grandTotal.toLong())
                 .setPaymentMethod(stripePaymentRequest.methodId)
                 .setConfirm(true)
                 .setConfirmationMethod(PaymentIntentCreateParams.ConfirmationMethod.MANUAL)
@@ -59,9 +59,9 @@ class PaymentIntentFactory(
             platformFees: Double,
             settlementAccount: SettlementAccount
     ): Long {
-        val totalAmount = orderDetails.billingInfo.finalTotal.toLong()
+        val totalAmount = orderDetails.grandTotal
 
-        val taxableAmount = orderDetails.billingInfo.taxableAmount.toLong()
+        val taxableAmount = orderDetails.taxableAmount
 
         val transactionFee = (taxableAmount * platformFees) / 100
         val simpayxFee = ((totalAmount - transactionFee) * (settlementAccount.simPayXFee / 100)) + settlementAccount.fixedFee
