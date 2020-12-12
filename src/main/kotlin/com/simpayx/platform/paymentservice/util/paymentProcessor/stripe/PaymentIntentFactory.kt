@@ -24,13 +24,13 @@ class PaymentIntentFactory(
             business: Business
     ): PaymentIntent {
 
-        val platform:ServicePlatform? = business.businessAttributes.servicePlatforms.find { it.type == orderDetails.platformType }
+        val platform: ServicePlatform? = business.businessAttributes.servicePlatforms.find { it.type == orderDetails.platformType }
 
         val transferAmount = calculateTransferAmount(
-                                            orderDetails,
-                                            platform?.platformFees?:0.0,
-                                            settlementAccount
-                                    )
+                orderDetails,
+                platform?.platformFees ?: 0.0,
+                settlementAccount
+        )
 
         val params = PaymentIntentCreateParams.builder()
                 .setCurrency(orderDetails.currency)

@@ -5,6 +5,8 @@ import com.simpayx.platform.paymentservice.model.SettlementAccount.AccountType.S
 import com.simpayx.platform.paymentservice.repository.FirestoreRepository
 import com.simpayx.platform.paymentservice.util.serviceAdapter.MerchantServiceAdapter
 import com.simpayx.platform.paymentservice.util.paymentProcessor.PaymentProcessor
+import com.simpayx.platform.paymentservice.util.paymentProcessor.PaymentRecordRepository
+import com.simpayx.platform.paymentservice.util.serviceAdapter.ServiceAdapter
 import com.stripe.model.PaymentIntent
 import org.springframework.stereotype.Component
 
@@ -12,8 +14,11 @@ import org.springframework.stereotype.Component
 @Component
 class StripePaymentProcessor(
         private val firestoreRepository: FirestoreRepository,
-        private val paymentIntentFactory: PaymentIntentFactory
-) : PaymentProcessor("Stripe") {
+        private val paymentIntentFactory: PaymentIntentFactory,
+        private val paymentRecordRepository: PaymentRecordRepository,
+        private val paymentRecordFactory: PaymentRecordFactory,
+        serviceAdapters : Map<String, ServiceAdapter>
+) : PaymentProcessor("Stripe",serviceAdapters) {
 
     val merchantServiceAdapter = serviceAdapters["Merchant"] as MerchantServiceAdapter
 
@@ -24,8 +29,8 @@ class StripePaymentProcessor(
             val stripePaymentRequest: StripePaymentRequest = paymentRequest
 
             return stripePaymentRequest.intentId?.let {
-                generateResponse(confirmPayment(stripePaymentRequest))
-            } ?: generateResponse(initiatePayment(stripePaymentRequest))
+                updateResponse(confirmPayment(stripePaymentRequest),paymentRequest)
+            } ?: updateResponse(initiatePayment(stripePaymentRequest),paymentRequest)
         }else{
 
             throw InvalidPaymentRequestForSelectedMode("Invalid payment request for payment mode Stripe")
@@ -34,7 +39,7 @@ class StripePaymentProcessor(
 
     private fun initiatePayment(stripePaymentRequest: StripePaymentRequest): PaymentIntent {
         val orderDetails: OrderDetails = firestoreRepository
-                .findOrderById(stripePaymentRequest.orderId)
+                .findOrderById(stripePaymentRequest.against)
         val settlementAccount = merchantServiceAdapter
                 .getSettlementAccount(orderDetails.businessId, orderDetails.merchantId, STRIPE)
         val business = merchantServiceAdapter
@@ -49,7 +54,7 @@ class StripePaymentProcessor(
         return intent.confirm()
     }
 
-    private fun generateResponse(intent: PaymentIntent): StripePaymentResponse {
+    private fun updateResponse(intent: PaymentIntent, paymentRequest: PaymentRequest): StripePaymentResponse {
         val paymentResponse = StripePaymentResponse(intent)
         when (intent.status) {
             "requires_action", "requires_source_action" -> {
@@ -60,10 +65,12 @@ class StripePaymentProcessor(
             "requires_payment_method", "requires_source" -> {
                 paymentResponse.status = PaymentStatus.FAILED
                 paymentResponse.message = "Your card was denied, please provide a new payment method";
+                paymentRecordRepository.save(paymentRecordFactory.create(paymentResponse,paymentRequest.against))
             }
             "succeeded" -> {
                 paymentResponse.status = PaymentStatus.SUCCESS
                 paymentResponse.message = "Payment complete"
+                paymentRecordRepository.save(paymentRecordFactory.create(paymentResponse,paymentRequest.against))
             }
             else -> paymentResponse.message = "Unrecognized status"
         }
