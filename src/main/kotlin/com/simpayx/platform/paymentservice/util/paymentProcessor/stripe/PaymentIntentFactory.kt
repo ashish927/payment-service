@@ -64,10 +64,6 @@ class PaymentIntentFactory(
         return (totalAmount - simpayxFee - transactionFee).roundToLong()
     }
 
-
-    companion object{
-    }
-
     init {
         Stripe.apiKey = apiKey
     }
