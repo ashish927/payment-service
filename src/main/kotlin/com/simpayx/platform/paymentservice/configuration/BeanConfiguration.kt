@@ -9,6 +9,7 @@ import com.google.firebase.FirebaseApp
 import com.google.firebase.FirebaseOptions
 import com.google.firebase.cloud.FirestoreClient
 import com.simpayx.platform.paymentservice.util.serviceAdapter.ServiceAdapter
+import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.boot.web.client.RestTemplateBuilder
 import org.springframework.context.annotation.Bean
@@ -17,9 +18,11 @@ import org.springframework.web.client.RestTemplate
 
 @Configuration
 class BeanConfiguration(
-        @Value("\${firestore.project.id}") private val projectId: String,
-        val serviceAdapters: List<ServiceAdapter>
+        @Value("\${firestore.project.id}") private val projectId: String
 ) {
+    @Autowired
+    var serviceAdapters: List<ServiceAdapter> = mutableListOf()
+
     @Bean
     fun initializeFireStore(): Firestore {
         val credentials = GoogleCredentials.getApplicationDefault()

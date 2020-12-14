@@ -13,10 +13,6 @@ class PaymentIntentFactory(
         @Value("\${stripe.api.key}") private val apiKey: String
 ) {
 
-    init {
-        Stripe.apiKey = apiKey
-    }
-
     fun create(
             orderDetails: OrderDetails,
             stripePaymentRequest: StripePaymentRequest,
@@ -66,5 +62,13 @@ class PaymentIntentFactory(
         val transactionFee = (taxableAmount * platformFees) / 100
         val simpayxFee = ((totalAmount - transactionFee) * (settlementAccount.simPayXFee / 100)) + settlementAccount.fixedFee
         return (totalAmount - simpayxFee - transactionFee).roundToLong()
+    }
+
+
+    companion object{
+    }
+
+    init {
+        Stripe.apiKey = apiKey
     }
 }

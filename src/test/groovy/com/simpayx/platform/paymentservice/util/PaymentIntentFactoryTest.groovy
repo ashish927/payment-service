@@ -1,6 +1,5 @@
 package com.simpayx.platform.paymentservice.util
 
-import com.simpayx.platform.paymentservice.model.BillingInfo
 import com.simpayx.platform.paymentservice.model.OrderDetails
 import com.simpayx.platform.paymentservice.model.SettlementAccount
 import com.simpayx.platform.paymentservice.util.paymentProcessor.stripe.PaymentIntentFactory
@@ -22,10 +21,7 @@ class PaymentIntentFactoryTest extends Specification {
         settlementAccount.simPayXFee = 4.99
         settlementAccount.fixedFee = 35
 
-        def billingInfo = new BillingInfo()
-        billingInfo.finalTotal = 1200
-        billingInfo.taxableAmount = 1000
-        def orderDetails = new OrderDetails("Sample Order details", "Bid1", "MID1", "TestResource",  billingInfo)
+        def orderDetails = new OrderDetails("Sample Order details", "Bid1", "MID1", "TestResource",  "USD", 1000,1200, "Online")
 
         when:
         def result = paymentIntentFactory.calculateTransferAmount(orderDetails, platformFees, settlementAccount)
@@ -40,11 +36,8 @@ class PaymentIntentFactoryTest extends Specification {
         settlementAccount.simPayXFee = 4.99
         settlementAccount.fixedFee = 35
 
-        def billingInfo = new BillingInfo()
-        billingInfo.finalTotal = 1200
-        billingInfo.taxableAmount = 1000
+        def orderDetails = new OrderDetails("Sample Order details", "Bid1", "MID1", "TestResource",  "USD", 1000,1200, "Online")
 
-        def orderDetails = new OrderDetails("Sample Order details", "Bid1", "MID1", "TestResource",  billingInfo)
 
         when:
         def result = paymentIntentFactory.calculateTransferAmount(orderDetails, platformFees, settlementAccount)
@@ -60,14 +53,11 @@ class PaymentIntentFactoryTest extends Specification {
         def settlementAccount = new SettlementAccount("BID1", SettlementAccount.AccountType.STRIPE)
         settlementAccount.simPayXFee = 4.99
         settlementAccount.fixedFee = 35
-        def billingInfo = new BillingInfo()
-        billingInfo.finalTotal = 1200
-        billingInfo.taxableAmount = 1000
 
-        def orderDetails = new OrderDetails("Sample Order details", "Bid1", "MID1", "TestResource",  billingInfo)
+        def orderDetails = new OrderDetails("Sample Order details", "Bid1", "MID1", "TestResource",  "USD", 1000,1200, "Online")
 
         when:
-        def result = paymentIntentFactory.calculateTransferAmount(orderDetails, platformFees, settlementAccount)
+        def result = PaymentIntentFactory.calculateTransferAmount(orderDetails, platformFees, settlementAccount)
 
         then:
         result == 2245

@@ -1,6 +1,7 @@
 package com.simpayx.platform.paymentservice.model
 
 import org.springframework.data.mongodb.core.mapping.Document
+import org.springframework.stereotype.Component
 
 @Document(collection = "Payments")
 open class PaymentRecord(
@@ -24,7 +25,10 @@ open class PaymentRecord(
     }
 }
 
+
+@Component
 class PaymentRecordFactory {
+
     fun create(paymentResponse: PaymentResponse, billId: String): PaymentRecord {
         return PaymentRecord(paymentResponse, billId)
     }
