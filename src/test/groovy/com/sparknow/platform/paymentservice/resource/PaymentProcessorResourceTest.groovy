@@ -1,12 +1,12 @@
-package com.simpayx.platform.paymentservice.resource
+package com.sparknow.platform.paymentservice.resource
 
-import com.simpayx.platform.paymentservice.model.StripePaymentRequest
-import com.simpayx.platform.paymentservice.model.PaymentStatus
-import com.simpayx.platform.paymentservice.service.PaymentService
-import com.simpayx.platform.paymentservice.util.paymentProcessor.PaymentProcessor
+import com.sparknow.platform.paymentservice.model.StripePaymentRequest
+import com.sparknow.platform.paymentservice.model.PaymentStatus
+import com.sparknow.platform.paymentservice.service.PaymentService
+import com.sparknow.platform.paymentservice.util.paymentProcessor.PaymentProcessor
 import spock.lang.Specification
 
-import static com.simpayx.platform.paymentservice.stub.PaymentStub.getPaymentResponse
+import static com.sparknow.platform.paymentservice.stub.PaymentStub.getPaymentResponse
 
 class PaymentProcessorResourceTest extends Specification {
     PaymentService mockPaymentService

@@ -8,7 +8,7 @@ plugins {
     groovy apply true
 }
 
-group = "com.simpayx.platform"
+group = "com.sparknow.platform"
 version = "0.0.1-SNAPSHOT"
 java.sourceCompatibility = JavaVersion.VERSION_11
 

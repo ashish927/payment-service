@@ -1,22 +1,22 @@
-package com.simpayx.platform.paymentservice.service
+package com.sparknow.platform.paymentservice.service
 
-import com.simpayx.platform.paymentservice.model.Business
-import com.simpayx.platform.paymentservice.model.OrderDetails
-import com.simpayx.platform.paymentservice.model.PaymentRecordFactory
-import com.simpayx.platform.paymentservice.model.StripePaymentRequest
-import com.simpayx.platform.paymentservice.model.PaymentStatus
-import com.simpayx.platform.paymentservice.model.SettlementAccount
-import com.simpayx.platform.paymentservice.repository.FirestoreRepository
-import com.simpayx.platform.paymentservice.util.paymentProcessor.PaymentRecordRepository
-import com.simpayx.platform.paymentservice.util.paymentProcessor.stripe.PaymentIntentFactory
-import com.simpayx.platform.paymentservice.util.paymentProcessor.stripe.StripePaymentProcessor
-import com.simpayx.platform.paymentservice.util.serviceAdapter.MerchantServiceAdapter
+import com.sparknow.platform.paymentservice.model.Business
+import com.sparknow.platform.paymentservice.model.OrderDetails
+import com.sparknow.platform.paymentservice.model.PaymentRecordFactory
+import com.sparknow.platform.paymentservice.model.StripePaymentRequest
+import com.sparknow.platform.paymentservice.model.PaymentStatus
+import com.sparknow.platform.paymentservice.model.SettlementAccount
+import com.sparknow.platform.paymentservice.repository.FirestoreRepository
+import com.sparknow.platform.paymentservice.util.paymentProcessor.PaymentRecordRepository
+import com.sparknow.platform.paymentservice.util.paymentProcessor.stripe.PaymentIntentFactory
+import com.sparknow.platform.paymentservice.util.paymentProcessor.stripe.StripePaymentProcessor
+import com.sparknow.platform.paymentservice.util.serviceAdapter.MerchantServiceAdapter
 import com.stripe.model.Charge
 import com.stripe.model.ChargeCollection
 import com.stripe.model.PaymentIntent
 import spock.lang.Specification
 
-import static com.simpayx.platform.paymentservice.stub.PaymentStub.*
+import static com.sparknow.platform.paymentservice.stub.PaymentStub.*
 
 class StripePaymentProcessorTest extends Specification {
     StripePaymentProcessor stripePaymentProcessor

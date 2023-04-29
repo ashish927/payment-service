@@ -1,8 +1,8 @@
-package com.simpayx.platform.paymentservice.resource
+package com.sparknow.platform.paymentservice.resource
 
-import com.simpayx.platform.paymentservice.model.PaymentRequest
-import com.simpayx.platform.paymentservice.model.PaymentResponse
-import com.simpayx.platform.paymentservice.service.PaymentService
+import com.sparknow.platform.paymentservice.model.PaymentRequest
+import com.sparknow.platform.paymentservice.model.PaymentResponse
+import com.sparknow.platform.paymentservice.service.PaymentService
 import org.springframework.web.bind.annotation.*
 
 

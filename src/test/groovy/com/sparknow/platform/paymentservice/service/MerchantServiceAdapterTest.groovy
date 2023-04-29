@@ -1,7 +1,8 @@
-package com.simpayx.platform.paymentservice.service
+package com.sparknow.platform.paymentservice.service
 
-import com.simpayx.platform.paymentservice.model.SettlementAccount
-import com.simpayx.platform.paymentservice.util.serviceAdapter.MerchantServiceAdapter
+import com.sparknow.platform.paymentservice.model.SettlementAccount
+import com.sparknow.platform.paymentservice.util.serviceAdapter.MerchantServiceAdapter
+import com.sparknow.platform.paymentservice.util.serviceAdapter.MerchantServiceAdapter
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import org.springframework.web.client.RestTemplate
@@ -20,7 +21,7 @@ class MerchantServiceAdapterTest extends Specification {
         settlementAccount.platformFees = platformFees
         settlementAccount.active = true
         settlementAccount.additionalInfo = new HashMap<String, String>()
-        settlementAccount.simPayXFee = 2.15D
+        settlementAccount.sparknowFee = 2.15D
         getForEntity(_ as String, _ as Class<List<SettlementAccount>>, _ as Map<String, ?>) >>
                 new ResponseEntity(Collections.singletonList(settlementAccount) as MerchantServiceAdapter.SettlementAccountList, HttpStatus.OK)
     }

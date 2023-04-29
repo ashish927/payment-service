@@ -10,7 +10,7 @@ stripe:
     key: ${STRIPE.API.KEY:sk_test_zIX7njnzx19pOjGBJghkHId6}
 firestore:
   project:
-    id: ${FIRESTORE.PROJECT.ID:simpayx}
+    id: ${FIRESTORE.PROJECT.ID:sparknow}
   order:
     collection: ${FIRESTORE.ORDER.COLLECTION:Orders}
 merchant:

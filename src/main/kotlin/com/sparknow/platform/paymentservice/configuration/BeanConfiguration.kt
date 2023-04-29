@@ -1,4 +1,4 @@
-package com.simpayx.platform.paymentservice.configuration
+package com.sparknow.platform.paymentservice.configuration
 
 import com.fasterxml.jackson.databind.DeserializationFeature
 import com.fasterxml.jackson.databind.ObjectMapper
@@ -8,7 +8,7 @@ import com.google.cloud.firestore.Firestore
 import com.google.firebase.FirebaseApp
 import com.google.firebase.FirebaseOptions
 import com.google.firebase.cloud.FirestoreClient
-import com.simpayx.platform.paymentservice.util.serviceAdapter.ServiceAdapter
+import com.sparknow.platform.paymentservice.util.serviceAdapter.ServiceAdapter
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.boot.web.client.RestTemplateBuilder

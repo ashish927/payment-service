@@ -1,4 +1,4 @@
-package com.simpayx.platform.paymentservice.logging
+package com.sparknow.platform.paymentservice.logging
 
 import net.logstash.logback.argument.StructuredArguments.f
 import net.logstash.logback.argument.StructuredArguments.kv

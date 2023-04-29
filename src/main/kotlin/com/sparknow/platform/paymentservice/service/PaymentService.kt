@@ -1,8 +1,8 @@
-package com.simpayx.platform.paymentservice.service
+package com.sparknow.platform.paymentservice.service
 
-import com.simpayx.platform.paymentservice.model.PaymentRequest
-import com.simpayx.platform.paymentservice.model.PaymentResponse
-import com.simpayx.platform.paymentservice.util.paymentProcessor.PaymentProcessor
+import com.sparknow.platform.paymentservice.model.PaymentRequest
+import com.sparknow.platform.paymentservice.model.PaymentResponse
+import com.sparknow.platform.paymentservice.util.paymentProcessor.PaymentProcessor
 import org.springframework.stereotype.Service
 
 @Service

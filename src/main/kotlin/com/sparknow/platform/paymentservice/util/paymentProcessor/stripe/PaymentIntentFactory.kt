@@ -1,6 +1,6 @@
-package com.simpayx.platform.paymentservice.util.paymentProcessor.stripe
+package com.sparknow.platform.paymentservice.util.paymentProcessor.stripe
 
-import com.simpayx.platform.paymentservice.model.*
+import com.sparknow.platform.paymentservice.model.*
 import com.stripe.Stripe
 import com.stripe.model.PaymentIntent
 import com.stripe.param.PaymentIntentCreateParams
@@ -60,8 +60,8 @@ class PaymentIntentFactory(
         val taxableAmount = orderDetails.taxableAmount
 
         val transactionFee = (taxableAmount * platformFees) / 100
-        val simpayxFee = ((totalAmount - transactionFee) * (settlementAccount.simPayXFee / 100)) + settlementAccount.fixedFee
-        return (totalAmount - simpayxFee - transactionFee).roundToLong()
+        val sparknowFee = ((totalAmount - transactionFee) * (settlementAccount.sparknowFee / 100)) + settlementAccount.fixedFee
+        return (totalAmount - sparknowFee - transactionFee).roundToLong()
     }
 
     init {

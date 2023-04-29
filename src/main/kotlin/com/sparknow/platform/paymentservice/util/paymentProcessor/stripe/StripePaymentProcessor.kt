@@ -1,12 +1,12 @@
-package com.simpayx.platform.paymentservice.util.paymentProcessor.stripe
+package com.sparknow.platform.paymentservice.util.paymentProcessor.stripe
 
-import com.simpayx.platform.paymentservice.model.*
-import com.simpayx.platform.paymentservice.model.SettlementAccount.AccountType.STRIPE
-import com.simpayx.platform.paymentservice.repository.FirestoreRepository
-import com.simpayx.platform.paymentservice.util.serviceAdapter.MerchantServiceAdapter
-import com.simpayx.platform.paymentservice.util.paymentProcessor.PaymentProcessor
-import com.simpayx.platform.paymentservice.util.paymentProcessor.PaymentRecordRepository
-import com.simpayx.platform.paymentservice.util.serviceAdapter.ServiceAdapter
+import com.sparknow.platform.paymentservice.model.SettlementAccount.AccountType.STRIPE
+import com.sparknow.platform.paymentservice.repository.FirestoreRepository
+import com.sparknow.platform.paymentservice.util.serviceAdapter.MerchantServiceAdapter
+import com.sparknow.platform.paymentservice.util.paymentProcessor.PaymentProcessor
+import com.sparknow.platform.paymentservice.util.paymentProcessor.PaymentRecordRepository
+import com.sparknow.platform.paymentservice.util.serviceAdapter.ServiceAdapter
+import com.sparknow.platform.paymentservice.model.*
 import com.stripe.model.PaymentIntent
 import org.springframework.stereotype.Component
 

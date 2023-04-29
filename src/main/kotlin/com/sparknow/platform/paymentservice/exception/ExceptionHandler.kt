@@ -1,4 +1,4 @@
-package com.simpayx.platform.paymentservice.exception
+package com.sparknow.platform.paymentservice.exception
 
 import com.stripe.exception.*
 import org.slf4j.LoggerFactory

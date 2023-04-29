@@ -1,7 +1,7 @@
-package com.simpayx.platform.paymentservice.util.serviceAdapter
+package com.sparknow.platform.paymentservice.util.serviceAdapter
 
-import com.simpayx.platform.paymentservice.model.Business
-import com.simpayx.platform.paymentservice.model.SettlementAccount
+import com.sparknow.platform.paymentservice.model.Business
+import com.sparknow.platform.paymentservice.model.SettlementAccount
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.stereotype.Service
 import org.springframework.web.client.RestTemplate

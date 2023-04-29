@@ -1,4 +1,4 @@
-package com.simpayx.platform.paymentservice.model
+package com.sparknow.platform.paymentservice.model
 
 import org.springframework.data.mongodb.core.mapping.Document
 import org.springframework.stereotype.Component

@@ -1,4 +1,4 @@
-package com.simpayx.platform.paymentservice.model
+package com.sparknow.platform.paymentservice.model
 
 import java.time.LocalTime
 
@@ -12,7 +12,7 @@ data class SettlementAccount(
     var additionalInfo = mutableMapOf<String, String>()
 
     var fixedFee = 35
-    var simPayXFee = 4.99
+    var sparknowFee = 4.99
     var platformFees: Double = 2.15
 
     enum class AccountType {

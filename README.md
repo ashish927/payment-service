@@ -18,7 +18,7 @@
 ### Steps to build
 - Clone the project
 ```
-git clone git@gitlab.com:innovect-products/simpayx/payment-com.simpayx.platform.paymentservice.service.git
+git clone git@gitlab.com:products/sparknow/payment-com.sparknow.platform.paymentservice.service.git
 ```
 - Generate files for IntelliJ
 ```

@@ -1,6 +1,9 @@
-package com.simpayx.platform.paymentservice.stub
+package com.sparknow.platform.paymentservice.stub
 
-import com.simpayx.platform.paymentservice.model.*
+import com.sparknow.platform.paymentservice.model.OrderDetails
+import com.sparknow.platform.paymentservice.model.PaymentStatus
+import com.sparknow.platform.paymentservice.model.SettlementAccount
+import com.sparknow.platform.paymentservice.model.StripePaymentResponse
 import com.stripe.model.Charge
 import com.stripe.model.ChargeCollection
 import com.stripe.model.PaymentIntent
@@ -53,7 +56,7 @@ class PaymentStub {
         settlementAccount.platformFees = platformFees
         settlementAccount.active = true
         settlementAccount.additionalInfo = new HashMap<String, String>()
-        settlementAccount.simPayXFee = 2.15D
+        settlementAccount.sparknowFee = 2.15D
         return settlementAccount
     }
 }

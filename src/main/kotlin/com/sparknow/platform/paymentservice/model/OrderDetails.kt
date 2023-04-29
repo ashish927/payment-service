@@ -1,4 +1,4 @@
-package com.simpayx.platform.paymentservice.model
+package com.sparknow.platform.paymentservice.model
 
 data class OrderDetails(
         val id: String,

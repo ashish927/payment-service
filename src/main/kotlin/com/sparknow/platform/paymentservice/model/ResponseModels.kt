@@ -1,4 +1,4 @@
-package com.simpayx.platform.paymentservice.model
+package com.sparknow.platform.paymentservice.model
 
 import com.stripe.model.Charge
 import com.stripe.model.PaymentIntent

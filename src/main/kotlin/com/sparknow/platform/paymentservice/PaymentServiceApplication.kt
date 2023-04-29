@@ -1,4 +1,4 @@
-package com.simpayx.platform.paymentservice
+package com.sparknow.platform.paymentservice
 
 import org.springframework.boot.autoconfigure.SpringBootApplication
 import org.springframework.boot.runApplication

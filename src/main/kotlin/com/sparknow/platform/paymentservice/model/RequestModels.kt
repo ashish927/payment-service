@@ -1,4 +1,4 @@
-package com.simpayx.platform.paymentservice.model
+package com.sparknow.platform.paymentservice.model
 
 
 abstract class PaymentRequest(

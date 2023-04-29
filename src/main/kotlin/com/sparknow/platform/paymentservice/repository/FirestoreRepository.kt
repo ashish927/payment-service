@@ -1,8 +1,8 @@
-package com.simpayx.platform.paymentservice.repository
+package com.sparknow.platform.paymentservice.repository
 
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.google.cloud.firestore.Firestore
-import com.simpayx.platform.paymentservice.model.OrderDetails
+import com.sparknow.platform.paymentservice.model.OrderDetails
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.stereotype.Repository
 import java.util.*

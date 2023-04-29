@@ -1,4 +1,4 @@
-package com.simpayx.platform.paymentservice.util.serviceAdapter
+package com.sparknow.platform.paymentservice.util.serviceAdapter
 
 import org.springframework.web.client.RestTemplate
 

@@ -9,8 +9,8 @@ RUN java -Djarmode=layertools -jar app.jar extract
 
 
 FROM mcr.microsoft.com/java/jre:11u7-zulu-alpine
-RUN addgroup -S simpayx && adduser -S simpayx -G simpayx && mkdir -p app
-USER simpayx:simpayx
+RUN addgroup -S sparknow && adduser -S sparknow -G sparknow && mkdir -p app
+USER sparknow:sparknow
 WORKDIR app
 COPY --from=builder /home/gradle/src/dependencies/ ./
 COPY --from=builder /home/gradle/src/spring-boot-loader/ ./

@@ -5,7 +5,7 @@ variables:
   DOCKER_DRIVER: overlay2
   DOCKER_HOST: tcp://docker:2375
   DOCKER_TLS_CERTDIR: ""
-  CONTAINER_IMAGE: $CI_REGISTRY/innovect-products/simpayx/$CI_PROJECT_NAME
+  CONTAINER_IMAGE: $CI_REGISTRY/products/sparknow/$CI_PROJECT_NAME
 
 stages:
   - build
