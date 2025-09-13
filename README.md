@@ -46,6 +46,4 @@ gradlew bootRun
 
 
 ### Contact
-nilesh.miskin@innovect.com
-abhimanyu.singh@innovect.com
-ashish.rathore@innovect.com
+ash.rathore27@gmail.com
