@@ -1,7 +1,7 @@
 
 # Payment-Service 
 
-##### Payment Service exposes Rest services that allows payment operations
+##### Payment Service exposes Rest services that allows payment operations using stipe payment gateway.
 
 
 ### Build pre-requisites
